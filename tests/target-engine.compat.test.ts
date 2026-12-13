@@ -110,4 +110,110 @@ describe("pinned JEE Test Website schemaVersion 1 compatibility", () => {
     expect(result.ok).toBe(false);
     expect(result.errors.some((error) => error.code === "UNSUPPORTED_SCHEMA_VERSION")).toBe(true);
   });
+  it("rejects duplicate question IDs and unknown section references", () => {
+    const duplicate = {
+      ...representativePaper,
+      questions: representativePaper.questions.map((question, index) =>
+        index === 1 ? { ...question, id: "PF-COMP-001" } : question
+      ),
+    };
+    const duplicateResult = target.PaperEngine.parse(duplicate);
+    expect(duplicateResult.ok).toBe(false);
+    expect(duplicateResult.errors.some((error) => error.code === "DUPLICATE_ID")).toBe(true);
+
+    const unknownSection = {
+      ...representativePaper,
+      questions: representativePaper.questions.map((question, index) =>
+        index === 0 ? { ...question, section: "missing-section" } : question
+      ),
+    };
+    const sectionResult = target.PaperEngine.parse(unknownSection);
+    expect(sectionResult.ok).toBe(false);
+    expect(sectionResult.errors.some((error) => error.code === "UNKNOWN_SECTION")).toBe(true);
+  });
+
+  it("rejects invalid option keys and section question-count mismatches", () => {
+    const invalidAnswer = {
+      ...representativePaper,
+      questions: representativePaper.questions.map((question, index) =>
+        index === 0 ? { ...question, answer: "Z" } : question
+      ),
+    };
+    const answerResult = target.PaperEngine.parse(invalidAnswer);
+    expect(answerResult.ok).toBe(false);
+    expect(answerResult.errors.some((error) => error.code === "INVALID_ANSWER")).toBe(true);
+
+    const invalidCount = {
+      ...representativePaper,
+      sections: representativePaper.sections.map((section, index) =>
+        index === 0 ? { ...section, questionCount: 3 } : section
+      ),
+    };
+    const countResult = target.PaperEngine.parse(invalidCount);
+    expect(countResult.ok).toBe(false);
+    expect(countResult.errors.some((error) => error.code === "COUNT_MISMATCH")).toBe(true);
+  });
+
+  it("rejects missing shared passages, missing asset references and malformed matrix answers", () => {
+    const missingPassage = { ...representativePaper, passages: {} };
+    const passageResult = target.PaperEngine.parse(missingPassage);
+    expect(passageResult.ok).toBe(false);
+    expect(passageResult.errors.some((error) => error.code === "UNKNOWN_PASSAGE")).toBe(true);
+
+    const missingAsset = { ...representativePaper, assets: {} };
+    const assetResult = target.PaperEngine.parse(missingAsset);
+    expect(assetResult.ok).toBe(false);
+    expect(assetResult.errors.some((error) => error.code === "MISSING_ASSET")).toBe(true);
+
+    const malformedMatrix = {
+      ...representativePaper,
+      questions: representativePaper.questions.map((question, index) =>
+        index === 5
+          ? { ...question, matrix: { ...question.matrix, answer: [["A"]] } }
+          : question
+      ),
+    };
+    const matrixResult = target.PaperEngine.parse(malformedMatrix);
+    expect(matrixResult.ok).toBe(false);
+    expect(matrixResult.errors.some((error) => error.code === "INVALID_MATRIX_ANSWER")).toBe(true);
+  });
+
+  it("rejects invalid marking and oversized interactive matrices", () => {
+    const invalidMarking = {
+      ...representativePaper,
+      sections: representativePaper.sections.map((section, index) =>
+        index === 0
+          ? {
+              ...section,
+              marking: {
+                ...section.marking,
+                multiple: { ...section.marking?.multiple, wrong: 2 },
+              },
+            }
+          : section
+      ),
+    };
+    const markingResult = target.PaperEngine.parse(invalidMarking);
+    expect(markingResult.ok).toBe(false);
+    expect(markingResult.errors.some((error) => error.code === "INVALID_MARKS")).toBe(true);
+
+    const tooLargeMatrix = {
+      ...representativePaper,
+      questions: representativePaper.questions.map((question, index) =>
+        index === 5
+          ? {
+              ...question,
+              matrix: {
+                ...question.matrix,
+                left: Array.from({ length: 27 }, (_, i) => "Left " + (i + 1)),
+              },
+            }
+          : question
+      ),
+    };
+    const matrixResult = target.PaperEngine.parse(tooLargeMatrix);
+    expect(matrixResult.ok).toBe(false);
+    expect(matrixResult.errors.some((error) => error.code === "MATRIX_SIZE_LIMIT")).toBe(true);
+  });
+
 });
