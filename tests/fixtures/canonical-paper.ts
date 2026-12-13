@@ -6,7 +6,7 @@ export const canonicalPaperFixture = {
     category: "JEE Main",
     language: "English",
     durationMinutes: 30,
-    totalMarks: 32,
+    totalMarks: 34,
   },
   configuration: {
     defaultMarking: {
