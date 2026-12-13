@@ -36,6 +36,20 @@ describe("canonical paper model v1", () => {
     expect(validateCanonicalPaper(duplicateQuestion).success).toBe(false);
   });
 
+
+  it("accepts non-empty section IDs without imposing target-incompatible character restrictions", () => {
+    const sectionId = "Physics & Chemistry";
+    const paper = {
+      ...canonicalPaperFixture,
+      sections: [{ ...canonicalPaperFixture.sections[0], id: sectionId }],
+      questions: canonicalPaperFixture.questions.map((question) => ({
+        ...question,
+        sectionId,
+      })),
+    };
+    expect(validateCanonicalPaper(paper).success).toBe(true);
+  });
+
   it("rejects unknown section, passage, answer-key and solution references", () => {
     const unknownSection = {
       ...canonicalPaperFixture,
@@ -100,14 +114,43 @@ describe("canonical paper model v1", () => {
     expect(validateCanonicalPaper(missingAsset).success).toBe(false);
   });
 
-  it("requires positive question-level partial credit for interactive matrices", () => {
-    const missingPartial = {
+  it("allows interactive matrices to inherit marking from section or paper defaults", () => {
+    const withoutQuestionMarking = {
+      ...canonicalPaperFixture,
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 2 ? { ...question, marking: undefined } : question
+      ),
+    };
+    const withSectionMarking = {
+      ...withoutQuestionMarking,
+      sections: [{ ...canonicalPaperFixture.sections[0], marking: {
+        multiple: { correct: 6, wrong: -1, partialPerCorrect: 2 },
+      } }],
+    };
+    const withPaperDefault = {
+      ...withoutQuestionMarking,
+      configuration: {
+        ...canonicalPaperFixture.configuration,
+        defaultMarking: {
+          ...canonicalPaperFixture.configuration.defaultMarking,
+          multiple: { correct: 6, wrong: -1, partialPerCorrect: 2 },
+        },
+      },
+    };
+
+    expect(validateCanonicalPaper(withoutQuestionMarking).success).toBe(true);
+    expect(validateCanonicalPaper(withSectionMarking).success).toBe(true);
+    expect(validateCanonicalPaper(withPaperDefault).success).toBe(true);
+  });
+
+  it("does not decide effective matrix marking during structural validation", () => {
+    const matrixWithoutPartialCredit = {
       ...canonicalPaperFixture,
       questions: canonicalPaperFixture.questions.map((question, index) =>
         index === 2 ? { ...question, marking: { correct: 6, wrong: -1, partialPerCorrect: 0 } } : question
       ),
     };
-    expect(validateCanonicalPaper(missingPartial).success).toBe(false);
+    expect(validateCanonicalPaper(matrixWithoutPartialCredit).success).toBe(true);
   });
 
   it("keeps solutions outside question prompt records and limits option keys to A-Z", () => {
