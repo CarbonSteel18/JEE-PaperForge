@@ -15,7 +15,6 @@ export type BundleImportResult =
   | { ok: false; diagnostics: BundleDiagnostic[] };
 
 const decoder = new TextDecoder("utf-8", { fatal: true });
-const encoder = new TextEncoder();
 
 function fail(code: string, message: string, path?: string): BundleImportResult {
   return { ok: false, diagnostics: [{ code, message, ...(path ? { path } : {}) }] };
@@ -88,10 +87,12 @@ function parseDirectory(buffer: ArrayBuffer): ZipEntry[] {
     const nameStart = offset + 46;
     if (nameStart + nameLength + extraLength + commentLength > view.byteLength) throw new Error("A ZIP entry has invalid directory lengths.");
     if ((flags & 1) !== 0) throw new Error("Encrypted ZIP entries are not supported.");
-    if ((flags & 0x800) === 0) throw new Error("ZIP filenames must use UTF-8 encoding.");
+    
     if (startDisk !== 0) throw new Error("Multi-disk ZIP entries are not supported.");
     if (method !== 0 && method !== 8) throw new Error("Only stored and deflate-compressed ZIP entries are supported.");
-    const name = decoder.decode(new Uint8Array(buffer, nameStart, nameLength));
+    const nameBytes = new Uint8Array(buffer, nameStart, nameLength);
+    if ((flags & 0x800) === 0 && nameBytes.some((byte) => byte > 0x7f)) throw new Error("Non-ASCII ZIP filenames must use UTF-8 encoding.");
+    const name = decoder.decode(nameBytes);
     if (!safePath(name)) throw new Error("Unsafe ZIP entry path: " + name);
     if (names.has(name)) throw new Error("Duplicate ZIP entry: " + name);
     names.add(name);
@@ -215,6 +216,7 @@ export async function importPaperBundle(file: File): Promise<BundleImportResult>
     const questionById = new Map(questions.filter((q) => typeof q.id === "string").map((q) => [q.id as string, q]));
     const diagnostics: BundleDiagnostic[] = [];
     const normalizedAssets: Record<string, { src: string; alt?: string }> = {};
+    let totalAssetBytes = 0;
 
     for (const [id, manifestAsset] of Object.entries(manifest.assets)) {
       const question = questionById.get(manifestAsset.questionId);
@@ -231,6 +233,8 @@ export async function importPaperBundle(file: File): Promise<BundleImportResult>
       if (!entry) return fail("ASSET_FILE_MISSING", "Asset file for " + id + " was not found: " + manifestAsset.file, manifestAsset.file);
       if (!manifestAsset.file.startsWith("assets/") || entry.size > MAX_BUNDLE_ASSET_BYTES) return fail("ASSET_TOO_LARGE", "Asset " + id + " exceeds the 10 MiB per-asset limit.", manifestAsset.file);
       const bytes = await readEntry(buffer, entry);
+      totalAssetBytes += bytes.byteLength;
+      if (totalAssetBytes > 15 * 1024 * 1024) return fail("ASSETS_TOTAL_TOO_LARGE", "Combined visual assets exceed the 15 MiB export budget.");
       const mime = sniffMime(manifestAsset.file, bytes);
       if (!mime) return fail("UNSUPPORTED_ASSET_TYPE", "Asset " + id + " is not a supported PNG, JPEG, GIF, WebP or SVG file.", manifestAsset.file);
       let src: string;
