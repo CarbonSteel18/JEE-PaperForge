@@ -46,7 +46,7 @@ const questionBase = {
   assetIds: z.array(z.string().trim().min(1)).optional(),
 };
 
-const optionList = z.array(z.string().trim().min(1)).min(2);
+const optionList = z.array(z.string().trim().min(1)).min(2).max(26);
 
 const singleQuestion = z.object({
   ...questionBase,
@@ -253,6 +253,23 @@ export const canonicalPaperSchema = z.object({
     if ("passageRef" in question && question.passageRef && !paper.passages?.[question.passageRef]) {
       ctx.addIssue({ code: "custom", path: ["questions", index, "passageRef"], message: "Unknown passage reference: " + question.passageRef });
     }
+
+    if (question.type === "comprehension" && !question.passage && !question.passageRef) {
+      ctx.addIssue({ code: "custom", path: ["questions", index], message: "Comprehension questions require inline passage text or a passage reference." });
+    }
+
+    if (question.type === "matrix" && question.mode === "interactive" &&
+        (!question.marking || question.marking.partialPerCorrect <= 0)) {
+      ctx.addIssue({ code: "custom", path: ["questions", index, "marking"], message: "Interactive matrix questions require positive question-level partial credit." });
+    }
+
+    if ("assetIds" in question && question.assetIds) {
+      for (const assetId of question.assetIds) {
+        if (!paper.assets?.[assetId]) {
+          ctx.addIssue({ code: "custom", path: ["questions", index, "assetIds"], message: "Unknown asset reference: " + assetId });
+        }
+      }
+    }
   }
 
   for (const [questionId, answerEntry] of Object.entries(paper.answerKey)) {
@@ -311,6 +328,12 @@ export const canonicalPaperSchema = z.object({
   for (const solutionId of Object.keys(paper.solutions)) {
     if (!questionIds.has(solutionId)) {
       ctx.addIssue({ code: "custom", path: ["solutions", solutionId], message: "Solution references an unknown question ID." });
+    }
+  }
+
+  for (const provenanceId of Object.keys(paper.provenance ?? {})) {
+    if (!questionIds.has(provenanceId)) {
+      ctx.addIssue({ code: "custom", path: ["provenance", provenanceId], message: "Provenance references an unknown question ID." });
     }
   }
 });
