@@ -181,6 +181,7 @@ function App() {
             value={source}
             onChange={(event) => {
               setSource(event.target.value);
+              setSourceName("Edited draft");
               setPaper(null);
               setExportJson(null);
               setDiagnostics([]);
