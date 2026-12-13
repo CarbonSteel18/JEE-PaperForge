@@ -205,6 +205,22 @@ export const sourceProvenanceSchema = z.object({
   importedAt: z.string().datetime().optional(),
 }).strict();
 
+export const visualAssetKindSchema = z.enum([
+  "diagram", "graph", "table", "chemical-structure", "circuit", "geometry", "illustration",
+]);
+
+export const visualManifestSchema = z.object({
+  manifestVersion: z.literal(1),
+  assets: z.record(z.string(), z.object({
+    file: z.string().trim().min(1),
+    questionId: z.string().trim().min(1),
+    kind: visualAssetKindSchema,
+    alt: z.string().optional(),
+    description: z.string().optional(),
+    data: z.unknown().optional(),
+  }).strict()),
+}).strict();
+
 export const canonicalPaperSchema = z.object({
   canonicalVersion: z.literal(1),
   metadata: paperMetadataSchema,
@@ -229,6 +245,7 @@ export const canonicalPaperSchema = z.object({
     src: z.string().trim().min(1),
     alt: z.string().optional(),
   }).strict()).optional(),
+  visualManifest: visualManifestSchema.optional(),
   provenance: z.record(z.string(), sourceProvenanceSchema).optional(),
 }).strict().superRefine((paper, ctx) => {
   const sectionIds = new Set<string>();
@@ -343,6 +360,7 @@ export type MarkingScheme = z.infer<typeof markingSchemeSchema>;
 export type CanonicalQuestion = z.infer<typeof canonicalQuestionSchema>;
 export type AnswerKeyEntry = z.infer<typeof answerKeyEntrySchema>;
 export type SourceProvenance = z.infer<typeof sourceProvenanceSchema>;
+export type VisualManifest = z.infer<typeof visualManifestSchema>;
 export type CanonicalPaper = z.infer<typeof canonicalPaperSchema>;
 
 export function validateCanonicalPaper(input: unknown) {
