@@ -1,7 +1,7 @@
 import type { AnswerKind, CanonicalPaper, MarkingScheme } from "./paper";
 
 export type MarkingDiagnostic = {
-  code: "MISSING_MARKING" | "TOTAL_MARKS_MISMATCH";
+  code: "MISSING_MARKING" | "INVALID_MATRIX_PARTIAL_CREDIT" | "TOTAL_MARKS_MISMATCH";
   message: string;
   questionId?: string;
 };
@@ -50,6 +50,21 @@ export function resolvePaperMarking(paper: CanonicalPaper): MarkingResolution {
 
     byQuestionId.set(question.id, resolved);
     maximumMarks += resolved.correct;
+
+    // The pinned target validator requires a positive question-level
+    // partialPerCorrect for interactive matrices. Canonical marking may be
+    // inherited, so validate the effective scheme here; the exporter must
+    // materialize this resolved scheme on the emitted question.
+    if (question.type === "matrix" && question.mode === "interactive" &&
+        resolved.partialPerCorrect <= 0) {
+      diagnostics.push({
+        code: "INVALID_MATRIX_PARTIAL_CREDIT",
+        questionId: question.id,
+        message: "Interactive matrix question " + question.id +
+          " requires a positive effective partialPerCorrect value; the resolved scheme provides " +
+          resolved.partialPerCorrect + ".",
+      });
+    }
   }
 
   const hasMissingMarking = diagnostics.some((diagnostic) => diagnostic.code === "MISSING_MARKING");
