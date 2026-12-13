@@ -167,7 +167,9 @@ function buildQuestion(
     Object.assign(target, answerForTarget(question.id, answerEntry));
   }
 
-  // Materialize the effective scheme so exported behavior is independent of inheritance.\n  // The target validator specifically requires positive question-level matrix partial credit.\n  target.marking = toTargetMarking(marking);
+  // Materialize the effective scheme so exported behavior is independent of inheritance.
+  // The target validator specifically requires positive question-level matrix partial credit.
+  target.marking = toTargetMarking(marking);
   if (question.assetIds && question.assetIds.length > 0) target.assets = [...question.assetIds];
   if (solution !== undefined) target.solution = solution;
 
