@@ -34,6 +34,7 @@ All paths below refer to the audited `jee-test-app` main commit above.
 | `schemas/paper.schema.json` | `20e0b88bbeaa3a22028ceab16aed5e9fd74924fe` | Structural JSON Schema draft 2020-12 |
 | `js/paper-validator.js` | `c611fab54fad65a4793f3279bfc88a4808b5f838` | Runtime semantic validation and asset policy |
 | `js/paper-engine.js` | `cd733ddb0498ad67beecc1b2edd0229505b4ebad` | Validation gate and normalization |
+| `js/scoring-engine.js` | `74720192594d18210221c7299f3f19817414c8dd` | Pure scoring and result aggregation |
 | `js/paper-import.js` | `725784354569aecc6fde80fc159717f70a67c6a7` | Local file limits, JSON parsing and preflight |
 | `js/scoring-engine.js` | `74720192594d18210221c7299f3f19817414c8dd` | Pure scoring and result aggregation |
 | `js/question-renderer.js` | `8ddece96c25a723856a6bc0d34e9e5ad439357b1` | Question HTML and answer controls |
@@ -280,8 +281,9 @@ Before implementing an exporter, PaperForge must:
 - [x] Inspect asset substitution and source policy.
 - [x] Inspect hosted loading and local-import behavior.
 - [x] Record navigation rules and known compatibility gaps.
-- [x] Add a representative seven-type compatibility fixture and tests against the pinned target parser.
-- [ ] Execute the pinned target parser compatibility tests in CI and review the results.
+- [x] Add a representative seven-type fixture and tests against the pinned target parser.
+- [x] Add pinned target scoring-engine tests for single, multiple, numerical, matrix and aggregation behavior.
+- [ ] Execute parser and scoring compatibility tests in CI and review the results.
 - [ ] Review the unmerged Phase 5B-1 target branch separately before deciding whether it changes the baseline contract.
 
-**Phase 0 status:** Source audit and the first executable compatibility harness are committed on the PaperForge phase branch. The harness has not yet been executed in CI. Do not begin exporter implementation until CI passes and remaining compatibility cases are covered.
+**Phase 0 status:** Source audit, pinned parser/scorer snapshots and initial parser/scoring compatibility tests are committed on the PaperForge phase branch. CI execution is pending. A decimal tolerance edge case is captured: the target uses an inclusive comparison, but binary floating-point representation can make the apparent decimal boundary fail (2.6 − 2.5 > 0.1). Do not begin exporter implementation until CI passes and remaining compatibility cases are covered.
