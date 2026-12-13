@@ -7,10 +7,12 @@ describe("canonical paper model v1", () => {
     const result = validateCanonicalPaper(canonicalPaperFixture);
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.data.questions).toHaveLength(7);
+      expect(result.data.questions).toHaveLength(8);
       expect(result.data.questions.map((question) => question.type)).toEqual([
-        "single", "numerical", "matrix", "diagram", "assertion", "comprehension", "multiple",
+        "single", "numerical", "matrix", "diagram", "assertion", "comprehension", "multiple", "matrix",
       ]);
+      expect(result.data.questions[2].type === "matrix" && result.data.questions[2].mode).toBe("interactive");
+      expect(result.data.questions[7].type === "matrix" && result.data.questions[7].mode).toBe("legacy");
       expect(result.data.answerKey.Q3.kind).toBe("matrix");
       expect(result.data.provenance?.Q1.sourceFormat).toBe("manual");
     }
@@ -106,6 +108,23 @@ describe("canonical paper model v1", () => {
       ),
     };
     expect(validateCanonicalPaper(missingPartial).success).toBe(false);
+  });
+
+  it("keeps solutions outside question prompt records and limits option keys to A-Z", () => {
+    const embeddedSolution = {
+      ...canonicalPaperFixture,
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 0 ? { ...question, solution: "This must live in the solutions map." } : question
+      ),
+    };
+    const tooManyOptions = {
+      ...canonicalPaperFixture,
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 0 ? { ...question, options: Array.from({ length: 27 }, (_, option) => "Option " + option) } : question
+      ),
+    };
+    expect(validateCanonicalPaper(embeddedSolution).success).toBe(false);
+    expect(validateCanonicalPaper(tooManyOptions).success).toBe(false);
   });
 
   it("rejects provenance entries for unknown questions", () => {
