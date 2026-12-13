@@ -6,7 +6,7 @@ export const canonicalPaperFixture = {
     category: "JEE Main",
     language: "English",
     durationMinutes: 30,
-    totalMarks: 28,
+    totalMarks: 32,
   },
   configuration: {
     defaultMarking: {
@@ -83,6 +83,19 @@ export const canonicalPaperFixture = {
       statement: "Select all correct statements.",
       options: ["A is true", "B is false", "C is true", "D is false"],
     },
+    {
+      id: "Q8",
+      sectionId: "physics",
+      type: "matrix",
+      mode: "legacy",
+      answerType: "single",
+      statement: "Use the legacy matrix options.",
+      options: ["Only A", "Only B"],
+      matrix: {
+        left: ["Legacy item"],
+        right: ["Legacy option"],
+      },
+    },
   ],
   answerKey: {
     Q1: { kind: "single", answer: "B" },
@@ -92,6 +105,7 @@ export const canonicalPaperFixture = {
     Q5: { kind: "single", answer: "C" },
     Q6: { kind: "single", answer: "B" },
     Q7: { kind: "multiple", answer: ["A", "C"] },
+    Q8: { kind: "single", answer: "A" },
   },
   solutions: {
     Q1: "Option B follows from the stated condition.",
