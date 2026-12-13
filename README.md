@@ -88,7 +88,7 @@ npm run build
 - [x] Phase 3: schemaVersion 1 exporter verified against the pinned target parser
 - [x] Phase 4: local canonical JSON import adapter and Claude output guide
 - [x] Phase 5: local import, validation, preview and download workspace
-- [ ] Phase 6: implement the visual-content bundle format and asset resolver defined in the visual-content specification
+- [ ] Phase 6: ZIP bundle import, visual manifest validation and target-compatible asset resolution (implementation in progress on feature branch)
 - [ ] Add PDF/DOCX and scanned-paper source adapters feeding the same canonical pipeline
 - [ ] Add Markdown and CSV import adapters
 - [ ] Add question editing and marking presets
