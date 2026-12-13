@@ -160,6 +160,7 @@ function App() {
 
   const answerCount = paper ? Object.keys(paper.answerKey).length : 0;
   const solutionCount = paper ? Object.keys(paper.solutions).length : 0;
+  const visualAssetEntries = paper ? Object.entries(paper.assets ?? {}) : [];
 
   return (
     <main className="app-shell">
@@ -300,6 +301,32 @@ function App() {
                 <div className="stat-card"><strong>{solutionCount}</strong><span>Solutions</span></div>
               </div>
 
+              {visualAssetEntries.length > 0 && (
+                <div className="visual-assets">
+                  <div className="preview-section-heading">
+                    <div><span className="section-dot" /> <strong>Visual assets</strong></div>
+                    <span>{visualAssetEntries.length} files</span>
+                  </div>
+                  <div className="visual-asset-grid">
+                    {visualAssetEntries.map(([id, asset]) => {
+                      const detail = paper.visualManifest?.assets[id];
+                      const embedded = asset.src.startsWith("data:image/");
+                      return (
+                        <div className="visual-asset-card" key={id}>
+                          {embedded
+                            ? <img src={asset.src} alt={asset.alt ?? detail?.alt ?? id} />
+                            : <div className="visual-asset-placeholder">Preview unavailable for non-embedded asset</div>}
+                          <div className="visual-asset-copy">
+                            <strong>{id}</strong>
+                            <span>{detail?.kind ?? "image asset"}</span>
+                            {detail?.description && <p>{detail.description}</p>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               <div className="section-list">
                 {paper.sections.map((section) => {
                   const questions = paper.questions.filter((question) => question.sectionId === section.id);
