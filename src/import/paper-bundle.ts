@@ -137,8 +137,8 @@ function bytesToBase64(bytes: Uint8Array): string {
 function sniffMime(name: string, bytes: Uint8Array): "image/png" | "image/jpeg" | "image/gif" | "image/webp" | "image/svg+xml" | null {
   if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "image/png";
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
-  if (bytes.length >= 6 && decoder.decode(bytes.subarray(0, 6)).startsWith("GIF8")) return "image/gif";
-  if (bytes.length >= 12 && decoder.decode(bytes.subarray(0, 4)) === "RIFF" && decoder.decode(bytes.subarray(8, 12)) === "WEBP") return "image/webp";
+  if (bytes.length >= 6 && String.fromCharCode(...bytes.subarray(0, 6)).startsWith("GIF8")) return "image/gif";
+  if (bytes.length >= 12 && String.fromCharCode(...bytes.subarray(0, 4)) === "RIFF" && String.fromCharCode(...bytes.subarray(8, 12)) === "WEBP") return "image/webp";
   if (name.toLowerCase().endsWith(".svg")) return "image/svg+xml";
   return null;
 }
