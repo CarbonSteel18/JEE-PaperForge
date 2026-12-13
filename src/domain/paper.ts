@@ -33,6 +33,7 @@ export const paperMetadataSchema = z.object({
   totalMarks: z.number().finite().positive().optional(),
   year: z.number().int().min(1900).max(2200).nullable().optional(),
   session: z.string().nullable().optional(),
+  created: z.string().nullable().optional(),
   paperNumber: z.union([z.string(), z.number().int()]).nullable().optional(),
   source: z.string().nullable().optional(),
 }).strict();
