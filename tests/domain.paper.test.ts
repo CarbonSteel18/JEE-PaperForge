@@ -7,8 +7,12 @@ describe("canonical paper model v1", () => {
     const result = validateCanonicalPaper(canonicalPaperFixture);
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.data.questions).toHaveLength(3);
+      expect(result.data.questions).toHaveLength(7);
+      expect(result.data.questions.map((question) => question.type)).toEqual([
+        "single", "numerical", "matrix", "diagram", "assertion", "comprehension", "multiple",
+      ]);
       expect(result.data.answerKey.Q3.kind).toBe("matrix");
+      expect(result.data.provenance?.Q1.sourceFormat).toBe("manual");
     }
   });
 
@@ -73,6 +77,46 @@ describe("canonical paper model v1", () => {
 
     expect(validateCanonicalPaper(wrongKind).success).toBe(false);
     expect(validateCanonicalPaper(invalidOption).success).toBe(false);
+  });
+
+  it("requires a passage for comprehension and resolves every named asset", () => {
+    const missingPassage = {
+      ...canonicalPaperFixture,
+      questions: [{
+        ...canonicalPaperFixture.questions[5],
+        passageRef: undefined,
+      }],
+    };
+    const missingAsset = {
+      ...canonicalPaperFixture,
+      questions: [{
+        ...canonicalPaperFixture.questions[3],
+        assetIds: ["not-present"],
+      }],
+    };
+    expect(validateCanonicalPaper(missingPassage).success).toBe(false);
+    expect(validateCanonicalPaper(missingAsset).success).toBe(false);
+  });
+
+  it("requires positive question-level partial credit for interactive matrices", () => {
+    const missingPartial = {
+      ...canonicalPaperFixture,
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 2 ? { ...question, marking: { correct: 6, wrong: -1, partialPerCorrect: 0 } } : question
+      ),
+    };
+    expect(validateCanonicalPaper(missingPartial).success).toBe(false);
+  });
+
+  it("rejects provenance entries for unknown questions", () => {
+    const unknownProvenance = {
+      ...canonicalPaperFixture,
+      provenance: {
+        ...canonicalPaperFixture.provenance,
+        MISSING: { sourceFormat: "pdf" as const },
+      },
+    };
+    expect(validateCanonicalPaper(unknownProvenance).success).toBe(false);
   });
 
   it("rejects malformed interactive matrix answer rows", () => {
