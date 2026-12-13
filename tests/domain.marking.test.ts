@@ -46,6 +46,65 @@ describe("target-compatible marking resolution", () => {
     expect(result.maximumMarks).toBe(43);
   });
 
+  it("accepts a positive partial-credit rate inherited by an interactive matrix", () => {
+    const paper = parseFixture({
+      metadata: { ...canonicalPaperFixture.metadata, totalMarks: undefined },
+      questions: canonicalPaperFixture.questions.map((question) =>
+        question.id === "Q3" ? { ...question, marking: undefined } : question
+      ),
+    });
+
+    const result = resolvePaperMarking(paper);
+    expect(result.valid).toBe(true);
+    expect(result.byQuestionId.get("Q3")?.partialPerCorrect).toBe(1);
+    expect(result.diagnostics).toEqual([]);
+  });
+
+  it("rejects an interactive matrix whose effective inherited partial credit is zero", () => {
+    const paper = parseFixture({
+      metadata: { ...canonicalPaperFixture.metadata, totalMarks: undefined },
+      configuration: {
+        defaultMarking: {
+          ...canonicalPaperFixture.configuration.defaultMarking,
+          multiple: { correct: 4, wrong: -1, partialPerCorrect: 0 },
+        },
+      },
+      questions: canonicalPaperFixture.questions.map((question) =>
+        question.id === "Q3" ? { ...question, marking: undefined } : question
+      ),
+    });
+
+    const result = resolvePaperMarking(paper);
+    expect(result.valid).toBe(false);
+    expect(result.diagnostics).toContainEqual(expect.objectContaining({
+      code: "INVALID_MATRIX_PARTIAL_CREDIT",
+      questionId: "Q3",
+    }));
+  });
+
+  it("rejects a zero-partial question override even when section defaults are positive", () => {
+    const paper = parseFixture({
+      metadata: { ...canonicalPaperFixture.metadata, totalMarks: undefined },
+      sections: [{
+        ...canonicalPaperFixture.sections[0],
+        marking: { multiple: { correct: 5, wrong: -1, partialPerCorrect: 1 } },
+      }],
+      questions: canonicalPaperFixture.questions.map((question) =>
+        question.id === "Q3"
+          ? { ...question, marking: { correct: 6, wrong: -1, partialPerCorrect: 0 } }
+          : question
+      ),
+    });
+
+    const result = resolvePaperMarking(paper);
+    expect(result.valid).toBe(false);
+    expect(result.byQuestionId.get("Q3")?.partialPerCorrect).toBe(0);
+    expect(result.diagnostics).toContainEqual(expect.objectContaining({
+      code: "INVALID_MATRIX_PARTIAL_CREDIT",
+      questionId: "Q3",
+    }));
+  });
+
   it("reports every question with no applicable marking scheme", () => {
     const paper = parseFixture({
       configuration: {
