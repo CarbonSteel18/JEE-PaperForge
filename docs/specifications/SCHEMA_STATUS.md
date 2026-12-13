@@ -1,6 +1,6 @@
 # Target Schema Discovery
 
-**Status:** Phase 0 source audit documented; compatibility fixtures and runtime verification remain pending.
+**Status:** Source audit documented; representative compatibility fixture and pinned-parser tests added; CI execution pending.
 
 **Audited target:** `CarbonSteel18/jee-test-app`, `main` at `05d6cf23e06d6b959e52f82d3caa4b397230037a`.
 
@@ -16,11 +16,17 @@ The detailed findings are recorded in [PHASE_0_TARGET_ENGINE_AUDIT.md](../audits
 - Marking precedence: question override → section override by answer kind → paper default by answer kind.
 - Scoring, asset policy, navigation, local import behavior, normalization and known source/documentation mismatches are detailed in the Phase 0 audit.
 
+## Compatibility harness
+
+PaperForge now contains pinned copies of the target JSON Schema, runtime validator and normalizer under `src/compat/target-engine/`, with their upstream commit/blob revisions recorded in that directory. The copies are test oracles only; do not edit them to make tests pass.
+
+A representative seven-question fixture and Vitest suite cover all seven source question types, normalized answer representations, marking precedence, numerical tolerance, matrix normalization, shared passages, asset substitution, total-mark rejection and unsupported schema versions. The suite has been committed but has not yet been executed in CI.
+
 ## Remaining gates before exporter implementation
 
-1. Add representative valid and invalid compatibility fixtures to PaperForge.
-2. Add tests for answer representations, marking precedence, totals, matrix constraints, passages and assets.
-3. Run the actual target parser in an isolated compatibility harness; do not rely only on a reimplementation of its rules.
+1. Run CI and fix any compatibility-harness issues without modifying the pinned oracle snapshots.
+2. Expand invalid fixtures for duplicate IDs, invalid answer keys, malformed matrix rows, missing passage/asset references and invalid marking schemes.
+3. Add scoring compatibility tests against the actual target scoring engine, not only parser acceptance.
 4. Review the unmerged Phase 5B-1 target branch separately. The audited baseline above is the current `main` branch and does not include those pending changes.
 
 **Rule:** Do not implement the exporter until the compatibility fixtures and parser verification gates are complete. The audit is static source inspection; it does not claim browser, mobile or assistive-technology acceptance.
