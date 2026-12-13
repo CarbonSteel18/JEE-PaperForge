@@ -74,8 +74,12 @@ function storedZip(files: Record<string, string>): Uint8Array {
 }
 
 function asFile(bytes: Uint8Array, name = "fixture.zip"): File {
-  const blob = new Blob([bytes], { type: "application/zip" });
-  return Object.assign(blob, { name }) as File;
+  const copy = bytes.slice();
+  return {
+    name,
+    size: copy.byteLength,
+    arrayBuffer: async () => copy.buffer,
+  } as File;
 }
 
 const paper = {
