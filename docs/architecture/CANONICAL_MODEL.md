@@ -64,7 +64,9 @@ src/domain/paper.ts exports the Zod schemas, inferred TypeScript types and valid
 - answer-kind agreement and option-key bounds;
 - interactive matrix row count and right-side key bounds.
 
-Drafts may omit answer-key entries and solutions. This validator does not yet resolve marking precedence or calculate maximum marks; that belongs to the next domain layer and must be tested against the pinned target scoring engine before export is implemented.
+Structural validation deliberately does not require question-level marking for interactive matrices or resolve marking precedence. Marking may be inherited from paper defaults, section overrides or question overrides. The Phase 2 marking resolver is responsible for resolving that precedence and validating that the effective scheme is compatible with the pinned target scoring engine.
+
+Drafts may omit answer-key entries and solutions. This validator does not calculate maximum marks; that belongs to the marking resolver/exporter and must be tested against the pinned target scoring engine before export is implemented.
 
 ## Compatibility rule
 
