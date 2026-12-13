@@ -196,6 +196,7 @@ describe("pinned JEE Test Website schemaVersion 1 compatibility", () => {
     expect(markingResult.ok).toBe(false);
     expect(markingResult.errors.some((error) => error.code === "INVALID_MARKS")).toBe(true);
 
+    const matrixQuestion = representativePaper.questions[5];
     const tooLargeMatrix = {
       ...representativePaper,
       questions: [
