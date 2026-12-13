@@ -18,7 +18,7 @@ The exporter is intentionally strict:
 - metadata.totalMarks is derived from the resolved positive correct marks.
 - section questionCount is derived from section references.
 - canonical answerKey entries are merged into the target question's source answer field.
-- interactive matrix answers are placed in matrix.answer; legacy matrix answers remain at question.answer.
+- interactive matrix answers are placed in matrix.answer; legacy matrix answers remain at question.answer.\n- every question receives its fully resolved marking scheme at question level, materializing question/section/paper inheritance for stable target behavior; this also satisfies the target validator’s positive question-level matrix partial-credit requirement.
 - canonical solutions are merged into the target question's solution property.
 - canonical assetIds become the target question assets list.
 - shared passages and top-level asset records are preserved.
