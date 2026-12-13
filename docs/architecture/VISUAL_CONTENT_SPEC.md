@@ -238,12 +238,16 @@ The implementation is not complete until a generated mixed-content paper proves:
 
 The final acceptance exercise must use a small, original test paper with Physics, Chemistry and Mathematics content. It must include text, equations, a table, at least one graph, and at least one diagram. The exported JSON must be loaded into the target website and visually inspected; schema validation alone is insufficient.
 
-## 10. Decisions still open
+## 10. Decisions and implementation status
 
-Before implementation is considered frozen, confirm:
+### Confirmed decisions
 
-1. Whether Claude can reliably provide a ZIP containing `paper.json`, `visual-manifest.json` and separate assets, or whether a single self-contained JSON output is more practical.
-2. Whether Claude-generated vector assets should default to SVG, with raster images only when necessary.
-3. The maximum bundle size and per-asset size/dimension limits, chosen after testing the target app's practical performance.
+1. **ZIP is the standard Claude-to-PaperForge interchange format.** A bundle contains `paper.json`, `visual-manifest.json`, and an `assets/` directory. A single giant JSON file is not the standard workflow.
+2. **SVG is preferred for clean vector diagrams and graphs.** Raster assets are appropriate for complex or inherently raster imagery.
+3. Exported target JSON should be self-contained using target-accepted data URLs wherever practical.
 
-Until these are decided, this document is a proposed contract, not a claim that the package importer exists.
+### Limits to establish during implementation
+
+The maximum compressed bundle size, expanded bundle size, per-asset size, image dimensions and total exported JSON size must be selected and tested against realistic browser performance. Do not guess generous limits; enforce conservative initial limits and document them.
+
+This document defines the agreed contract. It does not mean the ZIP importer, asset resolver or PDF/DOCX adapters already exist.
