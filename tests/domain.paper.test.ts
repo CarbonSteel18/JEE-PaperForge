@@ -36,6 +36,20 @@ describe("canonical paper model v1", () => {
     expect(validateCanonicalPaper(duplicateQuestion).success).toBe(false);
   });
 
+
+  it("accepts non-empty section IDs without imposing target-incompatible character restrictions", () => {
+    const sectionId = "Physics & Chemistry";
+    const paper = {
+      ...canonicalPaperFixture,
+      sections: [{ ...canonicalPaperFixture.sections[0], id: sectionId }],
+      questions: canonicalPaperFixture.questions.map((question) => ({
+        ...question,
+        sectionId,
+      })),
+    };
+    expect(validateCanonicalPaper(paper).success).toBe(true);
+  });
+
   it("rejects unknown section, passage, answer-key and solution references", () => {
     const unknownSection = {
       ...canonicalPaperFixture,
