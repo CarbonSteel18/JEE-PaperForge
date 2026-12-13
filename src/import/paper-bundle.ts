@@ -284,7 +284,7 @@ export async function importPaperBundle(file: File): Promise<BundleImportResult>
       }
     }
 
-    const parsed = canonicalPaperSchema.safeParse({ ...paperObject, assets: normalizedAssets });
+    const parsed = canonicalPaperSchema.safeParse({ ...paperObject, assets: normalizedAssets, visualManifest: manifest });
     if (!parsed.success) {
       return {
         ok: false,
