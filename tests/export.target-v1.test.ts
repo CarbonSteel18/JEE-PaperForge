@@ -36,6 +36,29 @@ describe("target schemaVersion 1 exporter", () => {
     expect(result.paper.passages?.["passage-1"].text).toContain("shared passage");
   });
 
+  it("materializes inherited marking onto an interactive matrix question", () => {
+    const inheritedMatrixPaper = {
+      ...canonicalPaperFixture,
+      metadata: { ...canonicalPaperFixture.metadata, totalMarks: 32 },
+      questions: canonicalPaperFixture.questions.map((question) =>
+        question.id === "Q3" ? { ...question, marking: undefined } : question
+      ),
+    };
+    const result = exportTargetV1(inheritedMatrixPaper);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    expect(result.paper.questions[2].marking).toEqual({
+      correct: 4,
+      wrong: -1,
+      wrongMode: "perOption",
+      partialPerCorrect: 1,
+    });
+    const parsed = targetEngine.PaperEngine.parse(result.paper);
+    expect(parsed.ok).toBe(true);
+    expect(parsed.errors).toEqual([]);
+  });
+
   it("is accepted by the actual pinned JEE Test Website parser", () => {
     const result = exportTargetV1(canonicalPaperFixture);
     expect(result.ok).toBe(true);
