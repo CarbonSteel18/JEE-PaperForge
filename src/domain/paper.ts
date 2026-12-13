@@ -257,11 +257,6 @@ export const canonicalPaperSchema = z.object({
       ctx.addIssue({ code: "custom", path: ["questions", index], message: "Comprehension questions require inline passage text or a passage reference." });
     }
 
-    if (question.type === "matrix" && question.mode === "interactive" &&
-        (!question.marking || question.marking.partialPerCorrect <= 0)) {
-      ctx.addIssue({ code: "custom", path: ["questions", index, "marking"], message: "Interactive matrix questions require positive question-level partial credit." });
-    }
-
     if ("assetIds" in question && question.assetIds) {
       for (const assetId of question.assetIds) {
         if (!paper.assets?.[assetId]) {
