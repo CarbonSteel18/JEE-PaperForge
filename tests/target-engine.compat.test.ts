@@ -165,13 +165,14 @@ describe("pinned JEE Test Website schemaVersion 1 compatibility", () => {
     expect(assetResult.ok).toBe(false);
     expect(assetResult.errors.some((error) => error.code === "MISSING_ASSET")).toBe(true);
 
+    const matrixQuestion = representativePaper.questions[5];
     const malformedMatrix = {
       ...representativePaper,
-      questions: representativePaper.questions.map((question, index) =>
-        index === 5
-          ? { ...question, matrix: { ...question.matrix, answer: [["A"]] } }
-          : question
-      ),
+      questions: [
+        ...representativePaper.questions.slice(0, 5),
+        { ...matrixQuestion, matrix: { ...matrixQuestion.matrix, answer: [["A"]] } },
+        ...representativePaper.questions.slice(6),
+      ],
     };
     const matrixResult = target.PaperEngine.parse(malformedMatrix);
     expect(matrixResult.ok).toBe(false);
@@ -181,17 +182,15 @@ describe("pinned JEE Test Website schemaVersion 1 compatibility", () => {
   it("rejects invalid marking and oversized interactive matrices", () => {
     const invalidMarking = {
       ...representativePaper,
-      sections: representativePaper.sections.map((section, index) =>
-        index === 0
-          ? {
-              ...section,
-              marking: {
-                ...section.marking,
-                multiple: { ...section.marking?.multiple, wrong: 2 },
-              },
-            }
-          : section
-      ),
+      sections: [
+        {
+          ...representativePaper.sections[0],
+          marking: {
+            multiple: { correct: 5, wrong: 2, partialPerCorrect: 1, wrongMode: "flat" },
+          },
+        },
+        ...representativePaper.sections.slice(1),
+      ],
     };
     const markingResult = target.PaperEngine.parse(invalidMarking);
     expect(markingResult.ok).toBe(false);
@@ -199,17 +198,17 @@ describe("pinned JEE Test Website schemaVersion 1 compatibility", () => {
 
     const tooLargeMatrix = {
       ...representativePaper,
-      questions: representativePaper.questions.map((question, index) =>
-        index === 5
-          ? {
-              ...question,
-              matrix: {
-                ...question.matrix,
-                left: Array.from({ length: 27 }, (_, i) => "Left " + (i + 1)),
-              },
-            }
-          : question
-      ),
+      questions: [
+        ...representativePaper.questions.slice(0, 5),
+        {
+          ...matrixQuestion,
+          matrix: {
+            ...matrixQuestion.matrix,
+            left: Array.from({ length: 27 }, (_, i) => "Left " + (i + 1)),
+          },
+        },
+        ...representativePaper.questions.slice(6),
+      ],
     };
     const matrixResult = target.PaperEngine.parse(tooLargeMatrix);
     expect(matrixResult.ok).toBe(false);
