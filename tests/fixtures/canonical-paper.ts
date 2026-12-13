@@ -6,7 +6,7 @@ export const canonicalPaperFixture = {
     category: "JEE Main",
     language: "English",
     durationMinutes: 30,
-    totalMarks: 16,
+    totalMarks: 28,
   },
   configuration: {
     defaultMarking: {
@@ -48,13 +48,61 @@ export const canonicalPaperFixture = {
       },
       marking: { correct: 6, wrong: -1, partialPerCorrect: 2 },
     },
+    {
+      id: "Q4",
+      sectionId: "physics",
+      type: "diagram",
+      answerType: "single",
+      statement: "Refer to the diagram {{circuit-1}}.",
+      options: ["Series", "Parallel"],
+      assetIds: ["circuit-1"],
+    },
+    {
+      id: "Q5",
+      sectionId: "physics",
+      type: "assertion",
+      answerType: "single",
+      assertion: "The assertion text.",
+      reason: "The reason text.",
+      options: ["Both true", "Both false", "Only assertion", "Only reason"],
+    },
+    {
+      id: "Q6",
+      sectionId: "physics",
+      type: "comprehension",
+      answerType: "single",
+      statement: "According to the passage, choose the answer.",
+      passageRef: "passage-1",
+      options: ["Answer A", "Answer B", "Answer C", "Answer D"],
+    },
+    {
+      id: "Q7",
+      sectionId: "physics",
+      type: "multiple",
+      answerType: "multiple",
+      statement: "Select all correct statements.",
+      options: ["A is true", "B is false", "C is true", "D is false"],
+    },
   ],
   answerKey: {
     Q1: { kind: "single", answer: "B" },
     Q2: { kind: "numerical", answer: 3.14 },
     Q3: { kind: "matrix", answer: [["A"], ["B", "C"]] },
+    Q4: { kind: "single", answer: "A" },
+    Q5: { kind: "single", answer: "C" },
+    Q6: { kind: "single", answer: "B" },
+    Q7: { kind: "multiple", answer: ["A", "C"] },
   },
   solutions: {
     Q1: "Option B follows from the stated condition.",
+  },
+  passages: {
+    "passage-1": { text: "A shared passage for the comprehension question." },
+  },
+  assets: {
+    "circuit-1": { src: "assets/diagrams/circuit.png", alt: "Circuit diagram" },
+  },
+  provenance: {
+    Q1: { sourceFormat: "manual", sourceQuestionLabel: "Question 1" },
   },
 } as const;
