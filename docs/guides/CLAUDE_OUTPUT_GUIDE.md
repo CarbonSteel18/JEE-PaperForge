@@ -17,7 +17,7 @@ The root must contain:
 - answerKey
 - solutions
 
-Use unique question IDs and section IDs. Section IDs may contain only letters, numbers, underscores and hyphens. Every question must reference an existing section.
+Use unique, non-empty question IDs and section IDs. Every question must reference an existing section. Section IDs are not restricted to a particular character set.
 
 Keep question prompts and choices inside questions. Put all correct answers in the separate answerKey object, keyed by question ID. Put worked solutions in the separate solutions object, also keyed by question ID. Do not put answer or solution fields inside question objects.
 
@@ -29,7 +29,7 @@ Supported question types:
 - numerical: answerType numerical, statement and optional tolerance.
 - diagram: answerType single, multiple or numerical; use statement and assetIds when a diagram asset is referenced.
 - assertion: assertion and reason, with answerType single, multiple or numerical.
-- matrix interactive: type matrix, mode interactive, answerType multiple, statement, and matrix left/right lists. Put the row-wise letter answers in answerKey using kind matrix. Include a question-level marking object with positive partialPerCorrect.
+- matrix interactive: type matrix, mode interactive, answerType multiple, statement, and matrix left/right lists. Put the row-wise letter answers in answerKey using kind matrix. Its effective multiple-answer marking scheme must have positive partialPerCorrect; it may be inherited from the question, section, or paper defaults.
 - matrix legacy: type matrix, mode legacy, answerType single or multiple, statement, options and matrix left/right lists. Put its answer in answerKey using kind single or multiple.
 - comprehension: answerType single, multiple or numerical; include statement and either inline passage text or passageRef to a top-level passages entry.
 
