@@ -43,12 +43,14 @@ describe("canonical paper model v1", () => {
     };
     const unknownPassage = {
       ...canonicalPaperFixture,
-      questions: [{
-        ...canonicalPaperFixture.questions[0],
-        type: "comprehension" as const,
-        answerType: "single" as const,
-        passageRef: "missing",
-      }],
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 0 ? {
+          ...question,
+          type: "comprehension" as const,
+          answerType: "single" as const,
+          passageRef: "missing",
+        } : question
+      ),
     };
     const unknownAnswer = {
       ...canonicalPaperFixture,
@@ -82,17 +84,15 @@ describe("canonical paper model v1", () => {
   it("requires a passage for comprehension and resolves every named asset", () => {
     const missingPassage = {
       ...canonicalPaperFixture,
-      questions: [{
-        ...canonicalPaperFixture.questions[5],
-        passageRef: undefined,
-      }],
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 5 ? { ...question, passageRef: undefined } : question
+      ),
     };
     const missingAsset = {
       ...canonicalPaperFixture,
-      questions: [{
-        ...canonicalPaperFixture.questions[3],
-        assetIds: ["not-present"],
-      }],
+      questions: canonicalPaperFixture.questions.map((question, index) =>
+        index === 3 ? { ...question, assetIds: ["not-present"] } : question
+      ),
     };
     expect(validateCanonicalPaper(missingPassage).success).toBe(false);
     expect(validateCanonicalPaper(missingAsset).success).toBe(false);
