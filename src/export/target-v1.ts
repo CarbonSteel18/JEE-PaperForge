@@ -123,6 +123,7 @@ function answerForTarget(
 function buildQuestion(
   question: CanonicalPaper["questions"][number],
   answerEntry: AnswerKeyEntry,
+  marking: MarkingScheme,
   solution: string | undefined,
 ): TargetV1Question {
   const target: TargetV1Question = {
@@ -166,7 +167,7 @@ function buildQuestion(
     Object.assign(target, answerForTarget(question.id, answerEntry));
   }
 
-  if (question.marking) target.marking = toTargetMarking(question.marking);
+  // Materialize the effective scheme so exported behavior is independent of inheritance.\n  // The target validator specifically requires positive question-level matrix partial credit.\n  target.marking = toTargetMarking(marking);
   if (question.assetIds && question.assetIds.length > 0) target.assets = [...question.assetIds];
   if (solution !== undefined) target.solution = solution;
 
@@ -230,7 +231,7 @@ export function exportTargetV1(input: unknown): TargetExportResult {
   });
 
   const questions = paper.questions.map((question) =>
-    buildQuestion(question, paper.answerKey[question.id]!, paper.solutions[question.id])
+    buildQuestion(question, paper.answerKey[question.id]!, marking.byQuestionId.get(question.id)!, paper.solutions[question.id])
   );
 
   const metadata: TargetV1Paper["metadata"] = {
