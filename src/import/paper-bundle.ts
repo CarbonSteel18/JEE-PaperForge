@@ -217,7 +217,7 @@ export async function importPaperBundle(file: File): Promise<BundleImportResult>
     if (!paperObject.assets || typeof paperObject.assets !== "object" || Array.isArray(paperObject.assets)) return fail("PAPER_ASSETS_REQUIRED", "paper.json must contain an assets object for every visual asset.");
     const sourceAssets = paperObject.assets as Record<string, unknown>;
     const questions = Array.isArray(paperObject.questions) ? paperObject.questions as Array<Record<string, unknown>> : [];
-    const questionById = new Map(questions.filter((q) => typeof q.id === "string").map((q) => [q.id as string, q]));
+    const questionById = new Map(questions.filter((q) => typeof q.id === "string").map((q) => [q.id as string, q] as const));
     const diagnostics: BundleDiagnostic[] = [];
     const normalizedAssets: Record<string, { src: string; alt?: string }> = {};
     let totalAssetBytes = 0;
