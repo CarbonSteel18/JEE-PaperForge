@@ -20,7 +20,7 @@ The detailed findings are recorded in [PHASE_0_TARGET_ENGINE_AUDIT.md](../audits
 
 PaperForge now contains pinned copies of the target JSON Schema, runtime validator and normalizer under `src/compat/target-engine/`, with their upstream commit/blob revisions recorded in that directory. The copies are test oracles only; do not edit them to make tests pass.
 
-A representative seven-question fixture and Vitest suites cover all seven source question types, normalized answer representations, marking precedence, numerical tolerance, matrix normalization, shared passages, asset substitution, total-mark rejection, unsupported schema versions, single/multiple/matrix scoring, numerical tolerance scoring and aggregate results. The target scoring engine is also pinned as a test oracle. The suites have been committed but have not yet been executed in CI. A floating-point decimal-boundary behavior is explicitly captured in a test.
+A representative seven-question fixture and Vitest suites cover all seven source question types, normalized answer representations, marking precedence, numerical tolerance, matrix normalization, shared passages, asset substitution, total-mark rejection, unsupported schema versions, single/multiple/matrix scoring, numerical tolerance scoring and aggregate results. The target scoring engine is also pinned as a test oracle. The initial suite passed in CI (13/13 tests, type check and production build) at commit `cb0013dd78d18d7495c49f2ecea78b4f157dcbfd`. Four additional validator rejection tests were committed afterward and await a fresh CI run. A floating-point decimal-boundary behavior is explicitly captured in a test.
 
 ## Remaining gates before exporter implementation
 
