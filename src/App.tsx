@@ -213,7 +213,7 @@ function App() {
 
           {sourceName && <div className="source-name"><span className="file-dot" /> {sourceName}</div>}
 
-          <label className="field-label" htmlFor="source-json">CANONICAL JSON</label>
+          <label className="field-label" htmlFor="source-json">CANONICAL JSON / ZIP BUNDLE</label>
           <textarea
             id="source-json"
             className="source-editor"
