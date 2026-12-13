@@ -1,8 +1,8 @@
 # Visual Content Specification — Draft v1
 
-**Status:** Proposed authoring and compatibility contract; implementation not yet started.
+**Status:** Agreed authoring contract; ZIP bundle importer implemented on the Phase 6 feature branch, pending CI and end-to-end verification.
 **Target:** JEE Test Website `schemaVersion: 1`
-**PaperForge baseline:** `phase-5/workspace-ui`
+**PaperForge implementation branch:** `phase-6/zip-bundle-import`
 
 ## 1. Purpose
 
@@ -74,7 +74,7 @@ paperforge-bundle/
     └── CHE_Q11_STRUCTURE01.svg
 ```
 
-This is a proposed contract for the PaperForge package importer; the current application does not yet support ZIP, PDF, DOCX, or external asset-file ingestion.
+The Phase 6 branch now includes a browser-local ZIP importer for this bundle layout. PDF, DOCX and scanned-paper source adapters remain separate future work.
 
 ### 3.1 paper.json
 
@@ -173,7 +173,7 @@ The target engine currently performs placeholder substitution for question rich-
 1. **Package intake:** accept the supported bundle, enforce compressed and expanded size limits, reject path traversal and unsupported file types.
 2. **Document parse:** parse `paper.json` and `visual-manifest.json`; report syntax and schema diagnostics.
 3. **Cross-reference validation:** verify every question, asset ID, manifest record and file path.
-4. **Asset inspection:** inspect file signatures, MIME type, dimensions, size and SVG safety; do not trust filename extensions alone.
+4. **Asset inspection:** inspect raster file signatures, MIME type, file size and SVG safety; do not trust filename extensions alone. Image-dimension inspection remains a follow-up hardening item.
 5. **Normalization:** resolve each visual asset to a self-contained data URL and retain manifest semantics/provenance internally.
 6. **Canonical validation:** validate the paper against the canonical model and marking rules.
 7. **Target export:** emit schemaVersion 1 JSON with the resolved assets.
@@ -248,6 +248,6 @@ The final acceptance exercise must use a small, original test paper with Physics
 
 ### Limits to establish during implementation
 
-The maximum compressed bundle size, expanded bundle size, per-asset size, image dimensions and total exported JSON size must be selected and tested against realistic browser performance. Do not guess generous limits; enforce conservative initial limits and document them.
+The current importer enforces: 25 MiB compressed ZIP; 50 MiB expanded archive; 300 entries; 5 MiB `paper.json`; 2 MiB manifest; 10 MiB per asset; 15 MiB combined visual assets. ZIP64, encrypted and multi-disk archives are not supported. Image-dimension and final serialized JSON-size checks remain follow-up hardening items; test practical browser and target-engine performance before increasing limits.
 
-This document defines the agreed contract. It does not mean the ZIP importer, asset resolver or PDF/DOCX adapters already exist.
+The ZIP importer and asset resolver now exist on the feature branch, but are not yet merged or deployed. PDF/DOCX/scanned-document adapters are not implemented.
