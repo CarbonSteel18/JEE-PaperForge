@@ -1,6 +1,6 @@
 # Phase 0 — JEE Test Website Target-Engine Audit
 
-**Status:** Static source audit completed; runtime verification and exporter implementation remain pending.  
+**Status:** Static source audit documented; pinned target-parser compatibility tests and fixtures added; CI execution pending.  
 **Audited repository:** `CarbonSteel18/jee-test-app`  
 **Audited ref:** `main`  
 **Audited commit:** `05d6cf23e06d6b959e52f82d3caa4b397230037a` (includes Phase 5A local import; does not include the unmerged Phase 5B-1 remediation branch).  
@@ -280,8 +280,8 @@ Before implementing an exporter, PaperForge must:
 - [x] Inspect asset substitution and source policy.
 - [x] Inspect hosted loading and local-import behavior.
 - [x] Record navigation rules and known compatibility gaps.
-- [ ] Add automated compatibility fixtures/tests in PaperForge.
-- [ ] Execute target parser/runtime tests in an isolated test harness.
+- [x] Add a representative seven-type compatibility fixture and tests against the pinned target parser.
+- [ ] Execute the pinned target parser compatibility tests in CI and review the results.
 - [ ] Review the unmerged Phase 5B-1 target branch separately before deciding whether it changes the baseline contract.
 
-**Phase 0 status:** Source audit documented. Implementation is not yet authorized by this document alone; next work is to encode the verified contract as PaperForge types, fixtures and tests on a separate phase branch.
+**Phase 0 status:** Source audit and the first executable compatibility harness are committed on the PaperForge phase branch. The harness has not yet been executed in CI. Do not begin exporter implementation until CI passes and remaining compatibility cases are covered.
