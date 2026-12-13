@@ -53,7 +53,7 @@ const singleQuestion = z.object({
   answerType: z.literal("single"),
   statement: z.string().trim().min(1),
   options: optionList,
-});
+}).strict();
 
 const multipleQuestion = z.object({
   ...questionBase,
@@ -61,7 +61,7 @@ const multipleQuestion = z.object({
   answerType: z.literal("multiple"),
   statement: z.string().trim().min(1),
   options: optionList,
-});
+}).strict();
 
 const numericalQuestion = z.object({
   ...questionBase,
@@ -69,7 +69,7 @@ const numericalQuestion = z.object({
   answerType: z.literal("numerical"),
   statement: z.string().trim().min(1),
   tolerance: z.number().finite().min(0).default(0),
-});
+}).strict();
 
 const diagramQuestion = z.discriminatedUnion("answerType", [
   z.object({
@@ -78,21 +78,21 @@ const diagramQuestion = z.discriminatedUnion("answerType", [
     answerType: z.literal("single"),
     statement: z.string().trim().min(1),
     options: optionList,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("diagram"),
     answerType: z.literal("multiple"),
     statement: z.string().trim().min(1),
     options: optionList,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("diagram"),
     answerType: z.literal("numerical"),
     statement: z.string().trim().min(1),
     tolerance: z.number().finite().min(0).default(0),
-  }),
+  }).strict(),
 ]);
 
 const assertionQuestion = z.discriminatedUnion("answerType", [
@@ -103,7 +103,7 @@ const assertionQuestion = z.discriminatedUnion("answerType", [
     assertion: z.string().trim().min(1),
     reason: z.string().trim().min(1),
     options: optionList,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("assertion"),
@@ -111,7 +111,7 @@ const assertionQuestion = z.discriminatedUnion("answerType", [
     assertion: z.string().trim().min(1),
     reason: z.string().trim().min(1),
     options: optionList,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("assertion"),
@@ -119,7 +119,7 @@ const assertionQuestion = z.discriminatedUnion("answerType", [
     assertion: z.string().trim().min(1),
     reason: z.string().trim().min(1),
     tolerance: z.number().finite().min(0).default(0),
-  }),
+  }).strict(),
 ]);
 
 const matrixContent = z.object({
@@ -137,7 +137,7 @@ const matrixQuestion = z.discriminatedUnion("mode", [
     answerType: z.literal("multiple"),
     statement: z.string().trim().min(1),
     matrix: matrixContent,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("matrix"),
@@ -146,7 +146,7 @@ const matrixQuestion = z.discriminatedUnion("mode", [
     statement: z.string().trim().min(1),
     options: optionList,
     matrix: matrixContent,
-  }),
+  }).strict(),
 ]);
 
 const comprehensionQuestion = z.discriminatedUnion("answerType", [
@@ -158,7 +158,7 @@ const comprehensionQuestion = z.discriminatedUnion("answerType", [
     passage: z.string().trim().min(1).optional(),
     passageRef: z.string().trim().min(1).optional(),
     options: optionList,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("comprehension"),
@@ -167,7 +167,7 @@ const comprehensionQuestion = z.discriminatedUnion("answerType", [
     passage: z.string().trim().min(1).optional(),
     passageRef: z.string().trim().min(1).optional(),
     options: optionList,
-  }),
+  }).strict(),
   z.object({
     ...questionBase,
     type: z.literal("comprehension"),
@@ -176,7 +176,7 @@ const comprehensionQuestion = z.discriminatedUnion("answerType", [
     passage: z.string().trim().min(1).optional(),
     passageRef: z.string().trim().min(1).optional(),
     tolerance: z.number().finite().min(0).default(0),
-  }),
+  }).strict(),
 ]);
 
 export const canonicalQuestionSchema = z.discriminatedUnion("type", [
