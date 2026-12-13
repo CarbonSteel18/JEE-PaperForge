@@ -67,6 +67,8 @@ function App() {
     if (!file) return;
 
     if (!file.name.toLowerCase().endsWith(".json")) {
+      setPaper(null);
+      setExportJson(null);
       setDiagnostics([{ code: "UNSUPPORTED_FILE", message: "Only .json canonical draft files are supported in this version." }]);
       setNotice("Unsupported file type.");
       input.value = "";
@@ -74,6 +76,8 @@ function App() {
     }
 
     if (file.size > MAX_CANONICAL_JSON_BYTES) {
+      setPaper(null);
+      setExportJson(null);
       setDiagnostics([{ code: "FILE_TOO_LARGE", message: "The selected file exceeds the 5 MiB import limit." }]);
       setNotice("File is too large.");
       input.value = "";
@@ -86,6 +90,8 @@ function App() {
       setSourceName(file.name);
       processSource(raw);
     } catch {
+      setPaper(null);
+      setExportJson(null);
       setDiagnostics([{ code: "FILE_READ_ERROR", message: "The selected file could not be read." }]);
       setNotice("File read failed.");
     }
@@ -173,7 +179,13 @@ function App() {
             id="source-json"
             className="source-editor"
             value={source}
-            onChange={(event) => setSource(event.target.value)}
+            onChange={(event) => {
+              setSource(event.target.value);
+              setPaper(null);
+              setExportJson(null);
+              setDiagnostics([]);
+              setNotice("Draft edited. Validate again before exporting.");
+            }}
             placeholder={'Paste Claude\'s PaperForge canonical JSON here...\n\nThe document must use canonicalVersion: 1 and keep answerKey and solutions in their separate maps.'}
             spellCheck={false}
             autoCapitalize="off"
