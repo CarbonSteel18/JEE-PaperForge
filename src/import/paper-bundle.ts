@@ -24,7 +24,8 @@ function safePath(name: string): boolean {
   if (!name || name.startsWith("/") || name.startsWith("\\") || /^[a-zA-Z]:/.test(name)) return false;
   if (name.includes("\\") || name.includes("\0")) return false;
   const parts = name.split("/");
-  return parts.every((part) => part !== ".." && part !== ".");
+  const checkedParts = name.endsWith("/") ? parts.slice(0, -1) : parts;
+  return checkedParts.length > 0 && checkedParts.every((part) => part.length > 0 && part !== ".." && part !== ".");
 }
 
 function findEndOfCentralDirectory(view: DataView): number {
@@ -116,6 +117,9 @@ async function readEntry(buffer: ArrayBuffer, entry: ZipEntry): Promise<Uint8Arr
   if (offset + 30 > view.byteLength || view.getUint32(offset, true) !== 0x04034b50) throw new Error("Invalid local ZIP header for " + entry.name);
   const nameLength = view.getUint16(offset + 26, true);
   const extraLength = view.getUint16(offset + 28, true);
+  if (offset + 30 + nameLength + extraLength > view.byteLength) throw new Error("Invalid local ZIP filename header for " + entry.name);
+  const localName = decoder.decode(new Uint8Array(buffer, offset + 30, nameLength));
+  if (localName !== entry.name) throw new Error("ZIP central and local filenames do not match for " + entry.name);
   const start = offset + 30 + nameLength + extraLength;
   const end = start + entry.compressedSize;
   if (end > view.byteLength) throw new Error("Truncated ZIP entry: " + entry.name);
@@ -223,6 +227,23 @@ export async function importPaperBundle(file: File): Promise<BundleImportResult>
       if (!question) return fail("UNKNOWN_MANIFEST_QUESTION", "Manifest asset " + id + " references unknown question " + manifestAsset.questionId + ".", "visual-manifest.json");
       const questionAssetIds = Array.isArray(question.assetIds) ? question.assetIds : [];
       if (!questionAssetIds.includes(id)) return fail("ASSET_NOT_LINKED_TO_QUESTION", "Question " + manifestAsset.questionId + " must list " + id + " in assetIds.", "paper.json");
+      const textFields: string[] = [];
+      for (const key of ["statement", "assertion", "reason", "passage"]) {
+        if (typeof question[key] === "string") textFields.push(question[key] as string);
+      }
+      if (Array.isArray(question.options)) textFields.push(...question.options.filter((value): value is string => typeof value === "string"));
+      if (typeof question.passageRef === "string") {
+        const passages = paperObject.passages;
+        if (passages && typeof passages === "object" && !Array.isArray(passages)) {
+          const passage = (passages as Record<string, unknown>)[question.passageRef];
+          if (passage && typeof passage === "object" && typeof (passage as Record<string, unknown>).text === "string") {
+            textFields.push((passage as Record<string, unknown>).text as string);
+          }
+        }
+      }
+      if (!textFields.some((value) => value.includes("{{" + id + "}}"))) {
+        return fail("ASSET_PLACEHOLDER_MISSING", "Question " + manifestAsset.questionId + " must contain the placeholder {{" + id + "}} where the visual should appear.", "paper.json");
+      }
       const sourceAsset = sourceAssets[id];
       if (!sourceAsset || typeof sourceAsset !== "object" || Array.isArray(sourceAsset) || typeof (sourceAsset as Record<string, unknown>).src !== "string") {
         return fail("ASSET_RECORD_MISSING", "paper.json is missing the asset record for " + id + ".", "paper.json");
