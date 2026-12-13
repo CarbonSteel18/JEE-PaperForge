@@ -119,6 +119,7 @@ const manifest = {
       kind: "diagram",
       alt: "A labelled point",
       description: "A simple labelled point.",
+      data: { point: [30, 30], label: "A" },
     },
   },
 };
@@ -138,6 +139,7 @@ describe("PaperForge ZIP bundle importer", () => {
     if (!result.ok) return;
     expect(result.paper.assets?.PHY_Q01_FIG01?.src).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
     expect(result.paper.questions[0]?.assetIds).toContain("PHY_Q01_FIG01");
+    expect(result.paper.visualManifest?.assets.PHY_Q01_FIG01?.data).toEqual({ point: [30, 30], label: "A" });
     expect(result.diagnostics).toEqual([]);
   });
 
