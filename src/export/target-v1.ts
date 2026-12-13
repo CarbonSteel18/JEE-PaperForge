@@ -4,7 +4,6 @@ import {
   type AnswerKind,
   type CanonicalPaper,
   type MarkingScheme,
-  type SourceProvenance,
 } from "../domain/paper";
 import { resolvePaperMarking } from "../domain/marking";
 
@@ -231,7 +230,7 @@ export function exportTargetV1(input: unknown): TargetExportResult {
   });
 
   const questions = paper.questions.map((question) =>
-    buildQuestion(question, paper.answerKey[question.id], paper.solutions[question.id])
+    buildQuestion(question, paper.answerKey[question.id]!, paper.solutions[question.id])
   );
 
   const metadata: TargetV1Paper["metadata"] = {
