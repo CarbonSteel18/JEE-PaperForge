@@ -1,145 +1,138 @@
-# Claude Output Guide — PaperForge Canonical JSON
+# Claude Output Guide — PaperForge ZIP Bundle
 
-Use this format when asking Claude to draft a paper for PaperForge. PaperForge imports this authoring format and converts it into the JEE Test Website schemaVersion 1 format.
+Use this guide whenever generating a paper for PaperForge. **The required deliverable is one ZIP file**, not a standalone JSON pasted into chat.
 
 ## Reusable instruction for Claude
 
-Create an exam paper as a PaperForge canonical JSON document.
+Create a complete PaperForge bundle and return it as a downloadable ZIP named `paperforge-bundle.zip`.
 
-Return exactly one valid JSON object. Do not wrap it in Markdown fences, do not add commentary before or after it, and do not use trailing commas.
+The ZIP root must contain exactly these required items:
+
+```text
+paperforge-bundle.zip
+├── paper.json
+├── visual-manifest.json
+└── assets/
+    ├── PHY_Q03_FIG01.svg
+    ├── MAT_Q07_GRAPH01.svg
+    └── CHE_Q11_STRUCTURE01.svg
+```
+
+Do not put the required files inside an extra enclosing folder. Use UTF-8 filenames. Use ordinary ZIP compression (Deflate) or stored entries. Do not encrypt the archive.
+
+### 1. paper.json
+
+Create one valid PaperForge canonical JSON object. Do not wrap the JSON in Markdown fences.
 
 The root must contain:
-- canonicalVersion: 1
-- metadata
-- configuration
-- sections
-- questions
-- answerKey
-- solutions
+- `canonicalVersion: 1`
+- `metadata`
+- `configuration`
+- `sections`
+- `questions`
+- `answerKey`
+- `solutions`
+
+Optional root fields include `passages`, `assets`, and `provenance`.
 
 Use unique question IDs and section IDs. Section IDs may contain only letters, numbers, underscores and hyphens. Every question must reference an existing section.
 
-Keep question prompts and choices inside questions. Put all correct answers in the separate answerKey object, keyed by question ID. Put worked solutions in the separate solutions object, also keyed by question ID. Do not put answer or solution fields inside question objects.
+Keep question prompts and choices inside questions. Put all correct answers in the separate `answerKey` object, keyed by question ID. Put worked solutions in the separate `solutions` object, also keyed by question ID. Do not put answer or solution fields inside question objects.
 
-Every question must have an answer-key entry before final export. Do not guess an answer if uncertain. If an answer cannot be independently verified, report that uncertainty outside the JSON rather than silently inventing a key.
+Every question must have an answer-key entry before final export. Do not guess an answer if uncertain. If an answer cannot be independently verified, flag the uncertainty in a separate generation note and do not silently invent a key.
 
 Supported question types:
-- single: answerType single, statement and options.
-- multiple: answerType multiple, statement and options.
-- numerical: answerType numerical, statement and optional tolerance.
-- diagram: answerType single, multiple or numerical; use statement and assetIds when a diagram asset is referenced.
-- assertion: assertion and reason, with answerType single, multiple or numerical.
-- matrix interactive: type matrix, mode interactive, answerType multiple, statement, and matrix left/right lists. Put the row-wise letter answers in answerKey using kind matrix. Include a question-level marking object with positive partialPerCorrect.
-- matrix legacy: type matrix, mode legacy, answerType single or multiple, statement, options and matrix left/right lists. Put its answer in answerKey using kind single or multiple.
-- comprehension: answerType single, multiple or numerical; include statement and either inline passage text or passageRef to a top-level passages entry.
+- `single`: answerType single, statement and options.
+- `multiple`: answerType multiple, statement and options.
+- `numerical`: answerType numerical, statement and optional tolerance.
+- `diagram`: answerType single, multiple or numerical; use statement and `assetIds` when a diagram asset is referenced.
+- `assertion`: assertion and reason, with answerType single, multiple or numerical.
+- `matrix` interactive: mode interactive, answerType multiple, statement and matrix left/right lists. Put row-wise letter answers in answerKey using kind matrix. Include question-level marking with positive partialPerCorrect.
+- `matrix` legacy: mode legacy, answerType single or multiple, statement, options and matrix left/right lists.
+- `comprehension`: answerType single, multiple or numerical; include statement and either inline passage text or passageRef to a top-level passages entry.
 
 Answer-key entry kinds:
-- single: { "kind": "single", "answer": "B" }
-- multiple: { "kind": "multiple", "answer": ["A", "C"] }
-- numerical: { "kind": "numerical", "answer": 2.5 }
-- interactive matrix: { "kind": "matrix", "answer": [["A"], ["B", "C"]] }
+- single: `{ "kind": "single", "answer": "B" }`
+- multiple: `{ "kind": "multiple", "answer": ["A", "C"] }`
+- numerical: `{ "kind": "numerical", "answer": 2.5 }`
+- interactive matrix: `{ "kind": "matrix", "answer": [["A"], ["B", "C"]] }`
 
 Provide a complete marking scheme for each answer kind used, either in configuration.defaultMarking, the relevant section.marking entry, or the question's own marking. The precedence is question → section → paper default. A question-level marking object replaces the whole scheme.
 
 Metadata totalMarks is optional while drafting. If supplied, it must equal the sum of resolved correct marks. PaperForge derives totalQuestions and section question counts.
 
-Do not include unknown fields. Do not invent asset URLs; use stable asset IDs and corresponding asset records. For visual-rich papers, follow [the Visual Content Specification](../architecture/VISUAL_CONTENT_SPEC.md). The required standard package workflow uses a ZIP containing `paper.json`, `visual-manifest.json`, and an `assets/` directory. For every diagram, graph, chemical structure, circuit or illustration, create a separate SVG (preferred for clean vector content) or raster asset, give it a unique ID, include it in the canonical `assets` map with a relative `assets/...` path and concise `alt` text, list its ID in the question's `assetIds`, and insert `{{ASSET_ID}}` at the exact location in the relevant text. Add a manifest entry linking the asset to its question and describing its content; for graphs, include axes, units and known plotted data. Do not fabricate coordinates or labels. For tables, preserve the actual cell structure as simple HTML table markup (`table`, `thead`, `tbody`, `tr`, `th`, `td`) rather than flattening it into prose; use a visual asset as well only when the layout itself matters. Use `$...# Claude Output Guide — PaperForge Canonical JSON
+### 2. Visual assets
 
-Use this format when asking Claude to draft a paper for PaperForge. PaperForge imports this authoring format and converts it into the JEE Test Website schemaVersion 1 format.
+For every diagram, graph, chemical structure, circuit, geometry figure or illustration:
 
-## Reusable instruction for Claude
+1. Create a separate asset file inside `assets/`.
+2. Give it a unique ID using only letters, numbers, underscores and hyphens.
+3. Prefer SVG for clean vector drawings and graphs. Use PNG, JPEG, GIF or WebP for raster imagery.
+4. Add a matching entry in the `assets` object in `paper.json`, with `src` set to the exact relative path (for example `assets/PHY_Q03_FIG01.svg`) and a concise `alt` description.
+5. Add the same ID to that question's `assetIds` array.
+6. Insert the exact placeholder `{{ASSET_ID}}` in the question text at the position where the visual belongs.
+7. Add a matching entry in `visual-manifest.json` linking the asset to its question.
 
-Create an exam paper as a PaperForge canonical JSON document.
+Do not invent missing labels, measurements, geometry or graph coordinates. If the source does not establish a value, mark it as unknown rather than guessing.
 
-Return exactly one valid JSON object. Do not wrap it in Markdown fences, do not add commentary before or after it, and do not use trailing commas.
+The target website displays diagrams and graphs as images. The manifest's semantic data is supplementary; it does not create a native interactive graph or diagram in the target engine.
 
-The root must contain:
-- canonicalVersion: 1
-- metadata
-- configuration
-- sections
-- questions
-- answerKey
-- solutions
+### 3. visual-manifest.json
 
-Use unique question IDs and section IDs. Section IDs may contain only letters, numbers, underscores and hyphens. Every question must reference an existing section.
-
-Keep question prompts and choices inside questions. Put all correct answers in the separate answerKey object, keyed by question ID. Put worked solutions in the separate solutions object, also keyed by question ID. Do not put answer or solution fields inside question objects.
-
-Every question must have an answer-key entry before final export. Do not guess an answer if uncertain. If an answer cannot be independently verified, report that uncertainty outside the JSON rather than silently inventing a key.
-
-Supported question types:
-- single: answerType single, statement and options.
-- multiple: answerType multiple, statement and options.
-- numerical: answerType numerical, statement and optional tolerance.
-- diagram: answerType single, multiple or numerical; use statement and assetIds when a diagram asset is referenced.
-- assertion: assertion and reason, with answerType single, multiple or numerical.
-- matrix interactive: type matrix, mode interactive, answerType multiple, statement, and matrix left/right lists. Put the row-wise letter answers in answerKey using kind matrix. Include a question-level marking object with positive partialPerCorrect.
-- matrix legacy: type matrix, mode legacy, answerType single or multiple, statement, options and matrix left/right lists. Put its answer in answerKey using kind single or multiple.
-- comprehension: answerType single, multiple or numerical; include statement and either inline passage text or passageRef to a top-level passages entry.
-
-Answer-key entry kinds:
-- single: { "kind": "single", "answer": "B" }
-- multiple: { "kind": "multiple", "answer": ["A", "C"] }
-- numerical: { "kind": "numerical", "answer": 2.5 }
-- interactive matrix: { "kind": "matrix", "answer": [["A"], ["B", "C"]] }
-
-Provide a complete marking scheme for each answer kind used, either in configuration.defaultMarking, the relevant section.marking entry, or the question's own marking. The precedence is question → section → paper default. A question-level marking object replaces the whole scheme.
-
-Metadata totalMarks is optional while drafting. If supplied, it must equal the sum of resolved correct marks. PaperForge derives totalQuestions and section question counts.
-
- for supported inline mathematical expressions. The target engine displays graphs and diagrams as images; manifest data is supplementary, not a native graph object. The ZIP package importer is planned and is not yet available in the current PaperForge UI. Use English unless the user requests another language.
-
-## Minimal structural template
-
-This is a structural example only, not a complete exam paper:
+Create a UTF-8 JSON object with this structure:
 
 ```json
 {
-  "canonicalVersion": 1,
-  "metadata": {
-    "title": "Example Practice Paper",
-    "exam": "JEE Main",
-    "category": "JEE Main",
-    "language": "English",
-    "durationMinutes": 30
-  },
-  "configuration": {
-    "defaultMarking": {
-      "single": { "correct": 4, "wrong": -1 },
-      "multiple": { "correct": 4, "wrong": -1, "partialPerCorrect": 1 },
-      "numerical": { "correct": 4, "wrong": -1 }
+  "manifestVersion": 1,
+  "assets": {
+    "MAT_Q07_GRAPH01": {
+      "file": "assets/MAT_Q07_GRAPH01.svg",
+      "questionId": "MAT-007",
+      "kind": "graph",
+      "alt": "Position-time graph with two straight-line segments",
+      "description": "The graph plots position against time. Segment AB has positive slope; segment BC is horizontal.",
+      "data": {
+        "xAxis": { "label": "Time", "unit": "s" },
+        "yAxis": { "label": "Position", "unit": "m" },
+        "points": [[0, 0], [4, 8], [8, 8]]
+      }
     }
-  },
-  "sections": [
-    { "id": "physics", "name": "Physics", "subject": "Physics" }
-  ],
-  "questions": [
-    {
-      "id": "PHY-001",
-      "sectionId": "physics",
-      "type": "single",
-      "answerType": "single",
-      "statement": "Question statement goes here.",
-      "options": ["Option A", "Option B", "Option C", "Option D"]
-    }
-  ],
-  "answerKey": {
-    "PHY-001": { "kind": "single", "answer": "B" }
-  },
-  "solutions": {
-    "PHY-001": "A concise, independently checked explanation."
   }
 }
 ```
 
-## Import and export workflow
+Allowed `kind` values:
+- `diagram`
+- `graph`
+- `table`
+- `chemical-structure`
+- `circuit`
+- `geometry`
+- `illustration`
 
-1. Ask Claude to generate the canonical JSON.
-2. Review question wording, calculations, answer keys and solutions.
-3. Paste or upload the JSON into PaperForge.
-4. Resolve any validation diagnostics.
-5. Export target schemaVersion 1 JSON.
-6. Import the exported file into the JEE Test Website and confirm the paper preview.
+For graphs, include known axes, units, labels, plotted coordinates or functions and a concise description. Only include numerical data that is actually known from the question or generated source. The importer retains manifest data for traceability; the current target website renders the supplied graph image.
 
-PaperForge validates structure and target compatibility. It cannot independently prove that a mathematical answer is correct; answer verification remains a separate editorial step.
+Each asset manifest entry must reference one existing question ID and one file inside `assets/`. Keep each asset associated with the question that uses it.
+
+### 4. Tables and mathematical notation
+
+- Preserve ordinary tables as semantic HTML table markup inside the relevant question text: `table`, `thead`, `tbody`, `tr`, `th`, and `td`.
+- Keep all rows, columns, headings, units and cell contents in their correct positions.
+- Do not flatten a table into prose.
+- If a table's layout is itself essential, also create a faithful SVG or raster asset.
+- Use `$...$` for supported inline mathematical expressions.
+- Preserve symbols, units, subscripts, superscripts, fractions and punctuation. Do not replace readable mathematics with screenshots unnecessarily.
+
+### 5. Target compatibility and quality
+
+The target engine uses a restricted rich-text renderer and a restricted SVG profile. SVG assets must be self-contained and must not contain scripts, external references, CSS imports, event handlers, embedded images, animation or unsupported elements. Supported SVG elements include svg, g, polygon, polyline, line, rect, circle, ellipse, path, text and tspan.
+
+Use legible labels and line weights suitable for mobile screens. Ensure the visual accurately matches the question text and the answer key. Review all calculations and answer keys independently.
+
+### 6. Final output
+
+Return:
+- One downloadable `paperforge-bundle.zip` containing `paper.json`, `visual-manifest.json` and `assets/`.
+- A short generation note outside the ZIP listing any uncertainties or assumptions that require human review.
+
+Do not return only JSON when a ZIP bundle is requested. Do not include unrelated files in the archive.
