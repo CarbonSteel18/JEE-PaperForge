@@ -1,8 +1,8 @@
 // Load the pinned target parser as the final acceptance authority for exported papers.
 // @ts-ignore -- the target application exposes browser-global scripts, not ES modules.
-import "../compat/target-engine/paper-validator.js";
+import "../src/compat/target-engine/paper-validator.js";
 // @ts-ignore -- the target application exposes browser-global scripts, not ES modules.
-import "../compat/target-engine/paper-engine.js";
+import "../src/compat/target-engine/paper-engine.js";
 import { describe, expect, it } from "vitest";
 import { canonicalPaperFixture } from "./fixtures/canonical-paper";
 import { exportTargetV1, serializeTargetV1 } from "../src/export/target-v1";
