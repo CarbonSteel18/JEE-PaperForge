@@ -40,7 +40,7 @@ export const paperMetadataSchema = z.object({
 
 const questionBase = {
   id: z.string().trim().min(1),
-  sectionId: z.string().trim().regex(/^[A-Za-z0-9_-]+$/),
+  sectionId: z.string().trim().min(1),
   chapter: z.string().nullable().optional(),
   marking: markingSchemeSchema.optional(),
   assetIds: z.array(z.string().trim().min(1)).optional(),
@@ -216,7 +216,7 @@ export const canonicalPaperSchema = z.object({
     }).strict().optional(),
   }).strict(),
   sections: z.array(z.object({
-    id: z.string().trim().regex(/^[A-Za-z0-9_-]+$/),
+    id: z.string().trim().min(1),
     name: z.string().trim().min(1),
     subject: z.string().trim().min(1),
     marking: markingByKindSchema.optional(),
@@ -256,11 +256,6 @@ export const canonicalPaperSchema = z.object({
 
     if (question.type === "comprehension" && !question.passage && !question.passageRef) {
       ctx.addIssue({ code: "custom", path: ["questions", index], message: "Comprehension questions require inline passage text or a passage reference." });
-    }
-
-    if (question.type === "matrix" && question.mode === "interactive" &&
-        (!question.marking || question.marking.partialPerCorrect <= 0)) {
-      ctx.addIssue({ code: "custom", path: ["questions", index, "marking"], message: "Interactive matrix questions require positive question-level partial credit." });
     }
 
     if ("assetIds" in question && question.assetIds) {
