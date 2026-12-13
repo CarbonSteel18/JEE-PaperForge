@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from "react";
 import { importCanonicalJson, MAX_CANONICAL_JSON_BYTES } from "./import/canonical-json";
+import { importPaperBundle, MAX_ZIP_BUNDLE_BYTES } from "./import/paper-bundle";
 import { exportTargetV1 } from "./export/target-v1";
 import { samplePaper } from "./examples/sample-paper";
 import type { CanonicalPaper } from "./domain/paper";
@@ -19,6 +20,22 @@ function App() {
   const [notice, setNotice] = useState("Paste a canonical JSON draft or load the sample paper.");
   const [sourceName, setSourceName] = useState("");
 
+  function processPaper(importedPaper: CanonicalPaper, importDiagnostics: Diagnostic[] = []) {
+    setPaper(importedPaper);
+    const exported = exportTargetV1(importedPaper);
+    if (!exported.ok) {
+      setExportJson(null);
+      setDiagnostics([...importDiagnostics, ...exported.diagnostics]);
+      setNotice("Draft imported, but target export is blocked until the issues are resolved.");
+      return;
+    }
+    setExportJson(JSON.stringify(exported.paper, null, 2));
+    setDiagnostics(importDiagnostics);
+    setNotice(importDiagnostics.length > 0
+      ? "Imported and exported. Review the non-blocking bundle warnings."
+      : "Validated successfully. Target JSON is ready to export.");
+  }
+
   function processSource(raw: string) {
     const imported = importCanonicalJson(raw);
     if (!imported.ok) {
@@ -28,19 +45,7 @@ function App() {
       setNotice("Import validation failed. Fix the reported issues and try again.");
       return;
     }
-
-    setPaper(imported.paper);
-    const exported = exportTargetV1(imported.paper);
-    if (!exported.ok) {
-      setExportJson(null);
-      setDiagnostics(exported.diagnostics);
-      setNotice("Draft imported, but target export is blocked until the issues are resolved.");
-      return;
-    }
-
-    setExportJson(JSON.stringify(exported.paper, null, 2));
-    setDiagnostics([]);
-    setNotice("Validated successfully. Target JSON is ready to export.");
+    processPaper(imported.paper);
   }
 
   function handleValidate() {
@@ -59,6 +64,35 @@ function App() {
     setSource(sample);
     setSourceName("Built-in sample");
     processSource(sample);
+  }
+
+  async function handleBundleChange(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (!file) return;
+    if (file.size > MAX_ZIP_BUNDLE_BYTES) {
+      setPaper(null);
+      setExportJson(null);
+      setDiagnostics([{ code: "BUNDLE_TOO_LARGE", message: "The selected ZIP exceeds the 25 MiB limit." }]);
+      setNotice("ZIP bundle is too large.");
+      input.value = "";
+      return;
+    }
+    const imported = await importPaperBundle(file);
+    if (!imported.ok) {
+      setPaper(null);
+      setExportJson(null);
+      setDiagnostics(imported.diagnostics);
+      setSource("");
+      setSourceName(file.name);
+      setNotice("ZIP bundle import failed. Review the diagnostics and correct the bundle.");
+      input.value = "";
+      return;
+    }
+    setSource("");
+    setSourceName(file.name);
+    processPaper(imported.paper, imported.diagnostics);
+    input.value = "";
   }
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -165,6 +199,11 @@ function App() {
           <div className="input-actions">
             <label className="file-picker">
               <span className="file-picker-icon">↑</span>
+              Choose ZIP bundle
+              <input type="file" accept=".zip,application/zip" onChange={handleBundleChange} />
+            </label>
+            <label className="file-picker">
+              <span className="file-picker-icon">↑</span>
               Choose JSON file
               <input type="file" accept=".json,application/json" onChange={handleFileChange} />
             </label>
@@ -194,11 +233,11 @@ function App() {
           />
 
           <div className="editor-footer">
-            <span>Maximum file size: 5 MiB</span>
+            <span>JSON: 5 MiB · ZIP: 25 MiB</span>
             <span>{new TextEncoder().encode(source).byteLength.toLocaleString()} bytes</span>
           </div>
 
-          <button className="primary-button" type="button" onClick={handleValidate}>
+          <button className="primary-button" type="button" onClick={handleValidate} disabled={sourceName.toLowerCase().endsWith(".zip")}>
             Validate &amp; preview <span>→</span>
           </button>
 
