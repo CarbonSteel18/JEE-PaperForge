@@ -1,6 +1,6 @@
 # Phase 0 — JEE Test Website Target-Engine Audit
 
-**Status:** Static source audit documented; pinned target-parser/scorer tests added. Initial CI passed 13/13 tests at commit `cb0013dd78d18d7495c49f2ecea78b4f157dcbfd`; a subsequent expansion of invalid-case coverage is committed and awaits a fresh CI run.  
+**Status:** Phase 0 complete for the pinned target `main` baseline. GitHub Actions run #10 (`49096200496`) passed 17/17 tests, type checking and production build on PaperForge commit `ea8c30c4c75c4fd302d14484df02352006c89f0b`.  
 **Audited repository:** `CarbonSteel18/jee-test-app`  
 **Audited ref:** `main`  
 **Audited commit:** `05d6cf23e06d6b959e52f82d3caa4b397230037a` (includes Phase 5A local import; does not include the unmerged Phase 5B-1 remediation branch).  
@@ -284,7 +284,7 @@ Before implementing an exporter, PaperForge must:
 - [x] Add a representative seven-type fixture and tests against the pinned target parser.
 - [x] Add pinned target scoring-engine tests for single, multiple, numerical, matrix and aggregation behavior.
 - [x] Execute the initial parser/scoring compatibility suite in CI: 13/13 tests passed at `cb0013dd78d18d7495c49f2ecea78b4f157dcbfd`.
-- [ ] Re-run CI after the later invalid-case test expansion.
-- [ ] Review the unmerged Phase 5B-1 target branch separately before deciding whether it changes the baseline contract.
+- [x] Re-run CI after the invalid-case test expansion: run #10 passed 17/17 tests, type checking and production build.
+- [ ] Review the unmerged Phase 5B-1 target branch separately before adopting any future target baseline.
 
-**Phase 0 status:** Source audit, pinned parser/scorer snapshots and initial parser/scoring compatibility tests are committed on the PaperForge phase branch. Initial CI passed type checking, all 13 tests, and the production build. Four additional validator rejection tests were added afterward; their CI result is not yet available. A decimal tolerance edge case is captured: the target uses an inclusive comparison, but binary floating-point representation can make the apparent decimal boundary fail (2.6 − 2.5 > 0.1). Do not begin exporter implementation until CI passes and remaining compatibility cases are covered.
+**Phase 0 status:** Complete for the pinned `jee-test-app` main baseline. The PaperForge branch contains the source audit, pinned parser/scorer snapshots, representative seven-type fixture, invalid-input coverage and scoring compatibility tests. CI run #10 passed type checking, all 17 tests and the production build. A decimal tolerance edge case is captured: the target uses an inclusive comparison, but binary floating-point representation can make the apparent decimal boundary fail (2.6 − 2.5 > 0.1). The unmerged Phase 5B-1 target branch was not audited; if it is merged later, re-audit and deliberately refresh the snapshots before changing the compatibility baseline.
