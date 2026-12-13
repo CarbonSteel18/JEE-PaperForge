@@ -40,7 +40,7 @@ export const paperMetadataSchema = z.object({
 
 const questionBase = {
   id: z.string().trim().min(1),
-  sectionId: z.string().trim().min(1),
+  sectionId: z.string().trim().regex(/^[A-Za-z0-9_-]+$/),
   chapter: z.string().nullable().optional(),
   marking: markingSchemeSchema.optional(),
   assetIds: z.array(z.string().trim().min(1)).optional(),
@@ -216,7 +216,7 @@ export const canonicalPaperSchema = z.object({
     }).strict().optional(),
   }).strict(),
   sections: z.array(z.object({
-    id: z.string().trim().min(1),
+    id: z.string().trim().regex(/^[A-Za-z0-9_-]+$/),
     name: z.string().trim().min(1),
     subject: z.string().trim().min(1),
     marking: markingByKindSchema.optional(),
