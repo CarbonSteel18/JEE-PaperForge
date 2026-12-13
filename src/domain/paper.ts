@@ -41,7 +41,6 @@ const questionBase = {
   id: z.string().trim().min(1),
   sectionId: z.string().trim().min(1),
   chapter: z.string().nullable().optional(),
-  solution: z.string().nullable().optional(),
   marking: markingSchemeSchema.optional(),
   assetIds: z.array(z.string().trim().min(1)).optional(),
 };
