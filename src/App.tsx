@@ -226,7 +226,7 @@ function App() {
               setDiagnostics([]);
               setNotice("Draft edited. Validate again before exporting.");
             }}
-            placeholder={'Paste Claude\'s PaperForge canonical JSON here...\n\nThe document must use canonicalVersion: 1 and keep answerKey and solutions in their separate maps.'}
+            placeholder={'Paste canonical JSON here, or import Claude\'s ZIP bundle above...\n\nZIP bundles contain paper.json, visual-manifest.json and the assets/ directory.'}
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"
