@@ -26,6 +26,9 @@ describe("PaperForge workspace", () => {
 
     expect(container.textContent).toContain("PaperForge");
     expect(container.textContent).toContain("Bring in your draft");
+    expect(container.textContent).toContain("Choose ZIP bundle");
+    expect(container.textContent).not.toContain("Choose JSON file");
+    expect(container.querySelector("#source-json")).not.toBeNull();
     expect(container.textContent).toContain("Validation & preview");
     expect(container.textContent).toContain("LOCAL PROCESSING");
   });
