@@ -203,11 +203,6 @@ function App() {
               Choose ZIP bundle
               <input type="file" accept=".zip,application/zip" onChange={handleBundleChange} />
             </label>
-            <label className="file-picker">
-              <span className="file-picker-icon">↑</span>
-              Choose JSON file
-              <input type="file" accept=".json,application/json" onChange={handleFileChange} />
-            </label>
             <button className="subtle-button" type="button" onClick={handleLoadSample}>Load sample</button>
             <button className="subtle-button" type="button" onClick={handleClear}>Clear</button>
           </div>
