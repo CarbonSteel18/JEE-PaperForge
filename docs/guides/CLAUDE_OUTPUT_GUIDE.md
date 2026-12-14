@@ -17,7 +17,7 @@ The root must contain:
 - answerKey
 - solutions
 
-Use unique, non-empty question IDs and section IDs. Every question must reference an existing section. Section IDs are not restricted to a particular character set.
+Use unique, non-empty question IDs and section IDs. Section IDs are not restricted to a particular character set. Every question must reference an existing section.
 
 Keep question prompts and choices inside questions. Put all correct answers in the separate answerKey object, keyed by question ID. Put worked solutions in the separate solutions object, also keyed by question ID. Do not put answer or solution fields inside question objects.
 
@@ -29,7 +29,7 @@ Supported question types:
 - numerical: answerType numerical, statement and optional tolerance.
 - diagram: answerType single, multiple or numerical; use statement and assetIds when a diagram asset is referenced.
 - assertion: assertion and reason, with answerType single, multiple or numerical.
-- matrix interactive: type matrix, mode interactive, answerType multiple, statement, and matrix left/right lists. Put the row-wise letter answers in answerKey using kind matrix. Its effective multiple-answer marking scheme must have positive partialPerCorrect; it may be inherited from the question, section, or paper defaults.
+- matrix interactive: type matrix, mode interactive, answerType multiple, statement, and matrix left/right lists. Put the row-wise letter answers in answerKey using kind matrix. Its effective marking scheme must have a positive partialPerCorrect value. This may be inherited from the question, section or paper default; do not add a question-level marking object solely to satisfy this requirement.
 - matrix legacy: type matrix, mode legacy, answerType single or multiple, statement, options and matrix left/right lists. Put its answer in answerKey using kind single or multiple.
 - comprehension: answerType single, multiple or numerical; include statement and either inline passage text or passageRef to a top-level passages entry.
 
@@ -39,11 +39,11 @@ Answer-key entry kinds:
 - numerical: { "kind": "numerical", "answer": 2.5 }
 - interactive matrix: { "kind": "matrix", "answer": [["A"], ["B", "C"]] }
 
-Provide a complete marking scheme for each answer kind used, either in configuration.defaultMarking, the relevant section.marking entry, or the question's own marking. The precedence is question → section → paper default. A question-level marking object replaces the whole scheme.
+Provide a complete marking scheme for each answer kind used, either in configuration.defaultMarking, the relevant section.marking entry, or the question's own marking. Resolve marking by this precedence: question override (which replaces the whole scheme) → section override for the answer kind → paper default. Interactive matrix questions use the multiple answer kind for marking resolution, and the resolved scheme must have partialPerCorrect > 0. Inherited section- or paper-level marking is valid; a question-level override is optional, not mandatory.
 
 Metadata totalMarks is optional while drafting. If supplied, it must equal the sum of resolved correct marks. PaperForge derives totalQuestions and section question counts.
 
-Do not include unknown fields. Do not invent asset URLs; use a clearly named asset placeholder only when the corresponding asset record is supplied. Use English unless the user requests another language.
+Do not include unknown fields. Do not invent asset URLs; use stable asset IDs and corresponding asset records. For visual-rich papers, follow [the Visual Content Specification](../architecture/VISUAL_CONTENT_SPEC.md). The required standard package workflow uses a ZIP containing `paper.json`, `visual-manifest.json`, and an `assets/` directory. For every diagram, graph, chemical structure, circuit or illustration, create a separate SVG (preferred for clean vector content) or raster asset, give it a unique ID, include it in the canonical `assets` map with a relative `assets/...` path and concise `alt` text, list its ID in the question's `assetIds`, and insert `{{ASSET_ID}}` at the exact location in the relevant text. Add a manifest entry linking the asset to its question and describing its content; for graphs, include axes, units and known plotted data. Do not fabricate coordinates or labels. For tables, preserve the actual cell structure as simple HTML table markup (`table`, `thead`, `tbody`, `tr`, `th`, `td`) rather than flattening it into prose; use a visual asset as well only when the layout itself matters. Use `$...$` for supported inline mathematical expressions. The target engine displays graphs and diagrams as images; manifest data is supplementary, not a native graph object. The ZIP package importer is planned and is not yet available in the current PaperForge UI. Use English unless the user requests another language.
 
 ## Minimal structural template
 
