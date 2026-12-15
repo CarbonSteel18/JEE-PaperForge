@@ -468,7 +468,7 @@
         "x=nπ, n∈Z",
         "x=2nπ, n∈Z only",
         "x=π/2+nπ",
-        "x=−nπ, n∈Z"
+        "x=π/2+nπ, n∈Z"
       ]
     },
     {
@@ -531,10 +531,10 @@
           "5C2"
         ],
         "right": [
-          "5",
-          "10",
-          "20",
-          "10"
+          "5P1 = 5",
+          "5C1 = 5",
+          "5P2 = 20",
+          "5C2 = 10"
         ]
       },
       "marking": {
@@ -842,8 +842,7 @@
     "MAT-001": {
       "kind": "multiple",
       "answer": [
-        "A",
-        "D"
+        "A"
       ]
     },
     "MAT-002": {
@@ -877,13 +876,12 @@
           "A"
         ],
         [
-          "A"
+          "B"
         ],
         [
           "C"
         ],
         [
-          "B",
           "D"
         ]
       ]
@@ -960,11 +958,11 @@
     "CHE-013": "Oxygen has two bond pairs and two lone pairs.",
     "CHE-014": "P1V1=P2V2; V2=5/2.5=2 L.",
     "CHE-015": "T=ΔH/ΔS=(−40000)/(−100)=400 K.",
-    "MAT-001": "The complete solution is x=nπ; this is equivalent to x=−nπ as n ranges over integers.",
+    "MAT-001": "The complete real solution is x=nπ, where n is any integer.",
     "MAT-002": "A GP has constant ratio, not generally constant difference.",
     "MAT-003": "The constant term is 1.",
     "MAT-004": "A+Aᵀ is symmetric, not skew-symmetric.",
-    "MAT-005": "5P1=5; 5C1=5; 5P2=20; 5C2=10. The duplicated value 10 is represented in the last two right entries.",
+    "MAT-005": "5P1=5; 5C1=5; 5P2=20; 5C2=10.",
     "MAT-006": "Discriminant 49−4k=0 gives k=49/4.",
     "MAT-007": "Distance from x-axis is absolute y-coordinate, 4.",
     "MAT-008": "g(2)=3 and f(3)=9.",
