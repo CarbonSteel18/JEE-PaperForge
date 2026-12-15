@@ -1024,7 +1024,7 @@
       "type": "numerical",
       "answerType": "numerical",
       "chapter": "Matrices and Determinants",
-      "statement": "Find the numerical value. If determinant of a 2×2 matrix is 0, the matrix is",
+      "statement": "Evaluate the determinant of the matrix [[1, 2], [3, 4]]. Enter its numerical value.",
       "tolerance": 0
     }
   ],
@@ -1327,7 +1327,7 @@
     },
     "MAT-025": {
       "kind": "numerical",
-      "answer": 0
+      "answer": -2
     }
   },
   "solutions": {
@@ -1405,6 +1405,6 @@
     "MAT-022": "a10=3(10)+2=32.",
     "MAT-023": "n(n−3)/2=6·3/2=9.",
     "MAT-024": "Area=½·8·5=20.",
-    "MAT-025": "A square matrix with zero determinant is singular."
+    "MAT-025": "det = 1×4 − 2×3 = −2."
   }
 }
