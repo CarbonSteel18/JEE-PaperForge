@@ -690,7 +690,7 @@
       "type": "numerical",
       "answerType": "numerical",
       "chapter": "GOC",
-      "statement": "A carbon attached to four different groups is called",
+      "statement": "How many stereogenic carbon atoms are present in 2-butanol? Enter the number.",
       "tolerance": 0
     },
     {
@@ -1024,90 +1024,90 @@
       "type": "numerical",
       "answerType": "numerical",
       "chapter": "Matrices and Determinants",
-      "statement": "If determinant of a 2×2 matrix is 0, the matrix is",
+      "statement": "Find the numerical value. If determinant of a 2×2 matrix is 0, the matrix is",
       "tolerance": 0
     }
   ],
   "answerKey": {
     "PHY-001": {
       "kind": "single",
-      "answer": 5
+      "answer": "A"
     },
     "PHY-002": {
       "kind": "single",
-      "answer": 10
+      "answer": "A"
     },
     "PHY-003": {
       "kind": "single",
-      "answer": 0
+      "answer": "A"
     },
     "PHY-004": {
       "kind": "single",
-      "answer": -6
+      "answer": "A"
     },
     "PHY-005": {
       "kind": "single",
-      "answer": 4
+      "answer": "A"
     },
     "PHY-006": {
       "kind": "single",
-      "answer": 40
+      "answer": "A"
     },
     "PHY-007": {
       "kind": "single",
-      "answer": 4.5
+      "answer": "A"
     },
     "PHY-008": {
       "kind": "single",
-      "answer": -9
+      "answer": "A"
     },
     "PHY-009": {
       "kind": "single",
-      "answer": 6
+      "answer": "A"
     },
     "PHY-010": {
       "kind": "single",
-      "answer": 2
+      "answer": "A"
     },
     "PHY-011": {
       "kind": "single",
-      "answer": 1
+      "answer": "A"
     },
     "PHY-012": {
       "kind": "single",
-      "answer": 400
+      "answer": "A"
     },
     "PHY-013": {
       "kind": "single",
-      "answer": 2.4
+      "answer": "A"
     },
     "PHY-014": {
       "kind": "single",
-      "answer": 300
+      "answer": "A"
     },
     "PHY-015": {
       "kind": "single",
-      "answer": 16
+      "answer": "A"
     },
     "PHY-016": {
       "kind": "single",
-      "answer": 3
+      "answer": "A"
     },
     "PHY-017": {
       "kind": "single",
-      "answer": 2
+      "answer": "A"
     },
     "PHY-018": {
       "kind": "single",
-      "answer": 8
+      "answer": "A"
     },
     "PHY-019": {
       "kind": "single",
-      "answer": 5
+      "answer": "A"
     },
     "PHY-020": {
       "kind": "single",
-      "answer": -6
+      "answer": "A"
     },
     "PHY-021": {
       "kind": "numerical",
@@ -1131,203 +1131,203 @@
     },
     "CHE-001": {
       "kind": "single",
-      "answer": "17"
+      "answer": "A"
     },
     "CHE-002": {
       "kind": "single",
-      "answer": "18"
+      "answer": "A"
     },
     "CHE-003": {
       "kind": "single",
-      "answer": "1"
+      "answer": "A"
     },
     "CHE-004": {
       "kind": "single",
-      "answer": "increases"
+      "answer": "A"
     },
     "CHE-005": {
       "kind": "single",
-      "answer": "fluorine"
+      "answer": "A"
     },
     "CHE-006": {
       "kind": "single",
-      "answer": "sp3"
+      "answer": "A"
     },
     "CHE-007": {
       "kind": "single",
-      "answer": "trigonal pyramidal"
+      "answer": "A"
     },
     "CHE-008": {
       "kind": "single",
-      "answer": "1"
+      "answer": "A"
     },
     "CHE-009": {
       "kind": "single",
-      "answer": "3.011e23"
+      "answer": "A"
     },
     "CHE-010": {
       "kind": "single",
-      "answer": "0.5"
+      "answer": "A"
     },
     "CHE-011": {
       "kind": "single",
-      "answer": "constant"
+      "answer": "A"
     },
     "CHE-012": {
       "kind": "single",
-      "answer": "20"
+      "answer": "A"
     },
     "CHE-013": {
       "kind": "single",
-      "answer": "30"
+      "answer": "A"
     },
     "CHE-014": {
       "kind": "single",
-      "answer": "ethanol"
+      "answer": "A"
     },
     "CHE-015": {
       "kind": "single",
-      "answer": "carboxyl"
+      "answer": "A"
     },
     "CHE-016": {
       "kind": "single",
-      "answer": "5"
+      "answer": "A"
     },
     "CHE-017": {
       "kind": "single",
-      "answer": "2"
+      "answer": "A"
     },
     "CHE-018": {
       "kind": "single",
-      "answer": "-1"
+      "answer": "A"
     },
     "CHE-019": {
       "kind": "single",
-      "answer": "44"
+      "answer": "A"
     },
     "CHE-020": {
       "kind": "single",
-      "answer": "pressure"
+      "answer": "A"
     },
     "CHE-021": {
       "kind": "numerical",
-      "answer": "0.2"
+      "answer": 0.2
     },
     "CHE-022": {
       "kind": "numerical",
-      "answer": "6"
+      "answer": 6
     },
     "CHE-023": {
       "kind": "numerical",
-      "answer": "3"
+      "answer": 3
     },
     "CHE-024": {
       "kind": "numerical",
-      "answer": "stereogenic"
+      "answer": 1
     },
     "CHE-025": {
       "kind": "numerical",
-      "answer": "3"
+      "answer": 3
     },
     "MAT-001": {
       "kind": "single",
-      "answer": "7"
+      "answer": "A"
     },
     "MAT-002": {
       "kind": "single",
-      "answer": "5"
+      "answer": "A"
     },
     "MAT-003": {
       "kind": "single",
-      "answer": "0"
+      "answer": "A"
     },
     "MAT-004": {
       "kind": "single",
-      "answer": "0.8"
+      "answer": "A"
     },
     "MAT-005": {
       "kind": "single",
-      "answer": "55"
+      "answer": "A"
     },
     "MAT-006": {
       "kind": "single",
-      "answer": "162"
+      "answer": "A"
     },
     "MAT-007": {
       "kind": "single",
-      "answer": "24"
+      "answer": "A"
     },
     "MAT-008": {
       "kind": "single",
-      "answer": "6"
+      "answer": "A"
     },
     "MAT-009": {
       "kind": "single",
-      "answer": "5"
+      "answer": "A"
     },
     "MAT-010": {
       "kind": "single",
-      "answer": "-2"
+      "answer": "A"
     },
     "MAT-011": {
       "kind": "single",
-      "answer": "2"
+      "answer": "A"
     },
     "MAT-012": {
       "kind": "single",
-      "answer": "7"
+      "answer": "A"
     },
     "MAT-013": {
       "kind": "single",
-      "answer": "4"
+      "answer": "A"
     },
     "MAT-014": {
       "kind": "single",
-      "answer": "45"
+      "answer": "A"
     },
     "MAT-015": {
       "kind": "single",
-      "answer": "40"
+      "answer": "A"
     },
     "MAT-016": {
       "kind": "single",
-      "answer": "15"
+      "answer": "A"
     },
     "MAT-017": {
       "kind": "single",
-      "answer": "4"
+      "answer": "A"
     },
     "MAT-018": {
       "kind": "single",
-      "answer": "4"
+      "answer": "A"
     },
     "MAT-019": {
       "kind": "single",
-      "answer": "9"
+      "answer": "A"
     },
     "MAT-020": {
       "kind": "single",
-      "answer": "9"
+      "answer": "A"
     },
     "MAT-021": {
       "kind": "numerical",
-      "answer": "6"
+      "answer": 6
     },
     "MAT-022": {
       "kind": "numerical",
-      "answer": "32"
+      "answer": 32
     },
     "MAT-023": {
       "kind": "numerical",
-      "answer": "9"
+      "answer": 9
     },
     "MAT-024": {
       "kind": "numerical",
-      "answer": "20"
+      "answer": 20
     },
     "MAT-025": {
       "kind": "numerical",
-      "answer": "singular"
+      "answer": 0
     }
   },
   "solutions": {
@@ -1379,7 +1379,7 @@
     "CHE-021": "M=n/V=0.2/1.",
     "CHE-022": "Three p orbitals, two electrons each.",
     "CHE-023": "Bond order=(Nb−Na)/2=3.",
-    "CHE-024": "Such a tetrahedral carbon is a stereogenic centre.",
+    "CHE-024": "The carbon bearing OH is attached to four different groups; there is one stereogenic centre.",
     "CHE-025": "Longest chain containing OH has three carbons.",
     "MAT-001": "Square: x²+2+1/x²=9, hence 7.",
     "MAT-002": "Sum of roots=−b/a=5.",
