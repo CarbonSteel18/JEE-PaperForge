@@ -1,0 +1,1410 @@
+{
+  "canonicalVersion": 1,
+  "metadata": {
+    "title": "JEE Main — PCM Full Syllabus Paper",
+    "exam": "JEE Main",
+    "category": "JEE Main",
+    "language": "English",
+    "durationMinutes": 180,
+    "totalMarks": 300
+  },
+  "configuration": {
+    "defaultMarking": {
+      "single": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      },
+      "multiple": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      }
+    },
+    "navigation": {
+      "freeSectionNavigation": true,
+      "revisitQuestions": true
+    }
+  },
+  "sections": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "subject": "Physics"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "subject": "Chemistry"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "subject": "Mathematics"
+    }
+  ],
+  "questions": [
+    {
+      "id": "PHY-001",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Vectors",
+      "statement": "A vector has components 3 and 4 along perpendicular axes. Its magnitude is",
+      "options": [
+        "5",
+        "7",
+        "3",
+        "9"
+      ]
+    },
+    {
+      "id": "PHY-002",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Kinematics",
+      "statement": "A body starts from rest with acceleration 2 m/s². Speed after 5 s is",
+      "options": [
+        "10",
+        "12",
+        "8",
+        "14"
+      ]
+    },
+    {
+      "id": "PHY-003",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Calculus",
+      "statement": "For x=t³−6t²+9t, acceleration at t=2 s is",
+      "options": [
+        "0",
+        "2",
+        "-2",
+        "4"
+      ]
+    },
+    {
+      "id": "PHY-004",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Kinematics",
+      "statement": "A particle has velocity v=4t−8. Its displacement from t=0 to 3 s is",
+      "options": [
+        "-6",
+        "-4",
+        "-8",
+        "-2"
+      ]
+    },
+    {
+      "id": "PHY-005",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Laws of Motion",
+      "statement": "A 5 kg block experiences a net force of 20 N. Acceleration is",
+      "options": [
+        "4",
+        "6",
+        "2",
+        "8"
+      ]
+    },
+    {
+      "id": "PHY-006",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Friction",
+      "statement": "A 10 kg block rests on a horizontal surface with μs=0.4. Take g=10. Maximum static friction is",
+      "options": [
+        "40",
+        "42",
+        "38",
+        "44"
+      ]
+    },
+    {
+      "id": "PHY-007",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Circular Motion",
+      "statement": "A 2 kg particle moves in a circle of radius 2 m at 3 m/s. Centripetal acceleration is",
+      "options": [
+        "4.5",
+        "6.5",
+        "2.5",
+        "8.5"
+      ]
+    },
+    {
+      "id": "PHY-008",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Work Power and Energy",
+      "statement": "A 2 kg body moving at 3 m/s is stopped. Work done by the net force is",
+      "options": [
+        "-9",
+        "-7",
+        "-11",
+        "-5"
+      ]
+    },
+    {
+      "id": "PHY-009",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Centre of Mass",
+      "statement": "A 2 kg body at x=0 and 3 kg body at x=10 m have COM at",
+      "options": [
+        "6",
+        "8",
+        "4",
+        "10"
+      ]
+    },
+    {
+      "id": "PHY-010",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Collisions",
+      "statement": "A 1 kg body moving at 6 m/s sticks to a stationary 2 kg body. Common speed is",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "6"
+      ]
+    },
+    {
+      "id": "PHY-011",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Rotational Dynamics",
+      "statement": "A uniform rod of mass 3 kg and length 2 m has moment of inertia about its centre perpendicular to it",
+      "options": [
+        "1",
+        "3",
+        "-1",
+        "5"
+      ]
+    },
+    {
+      "id": "PHY-012",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Thermodynamics",
+      "statement": "A body receives 600 J heat and does 200 J work. Change in internal energy is",
+      "options": [
+        "400",
+        "402",
+        "398",
+        "404"
+      ]
+    },
+    {
+      "id": "PHY-013",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Thermal Expansion",
+      "statement": "A 2 m metal rod has α=1.2×10⁻⁵ K⁻¹. Expansion for 100 K rise in mm is",
+      "options": [
+        "2.4",
+        "4.4",
+        "0.3999999999999999",
+        "6.4"
+      ]
+    },
+    {
+      "id": "PHY-014",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Kinetic Theory",
+      "statement": "At 300 K, the rms speed of a gas is proportional to square root of",
+      "options": [
+        "300",
+        "302",
+        "298",
+        "304"
+      ]
+    },
+    {
+      "id": "PHY-015",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Work Power and Energy",
+      "statement": "A 2 kg body moving at 4 m/s has kinetic energy",
+      "options": [
+        "16",
+        "18",
+        "14",
+        "20"
+      ]
+    },
+    {
+      "id": "PHY-016",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Vectors",
+      "statement": "A 4 kg block on a frictionless surface is pulled by 12 N. Its acceleration is",
+      "options": [
+        "3",
+        "5",
+        "1",
+        "7"
+      ]
+    },
+    {
+      "id": "PHY-017",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Kinematics",
+      "statement": "A projectile is launched at 20 m/s at 30°; take g=10. Time of flight is",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "6"
+      ]
+    },
+    {
+      "id": "PHY-018",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Calculus",
+      "statement": "A force F=3x² N acts along x from 0 to 2 m. Work is",
+      "options": [
+        "8",
+        "10",
+        "6",
+        "12"
+      ]
+    },
+    {
+      "id": "PHY-019",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Kinematics",
+      "statement": "A 4 kg body at x=2 m and 6 kg body at x=7 m have COM coordinate",
+      "options": [
+        "5",
+        "7",
+        "3",
+        "9"
+      ]
+    },
+    {
+      "id": "PHY-020",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Laws of Motion",
+      "statement": "A 0.5 kg ball changes velocity from +8 to −4 m/s. Impulse is",
+      "options": [
+        "-6",
+        "-4",
+        "-8",
+        "-2"
+      ]
+    },
+    {
+      "id": "PHY-021",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Friction",
+      "statement": "A 2 kg body moving at 5 m/s has momentum",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-022",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Circular Motion",
+      "statement": "A 3 kg body is acted on by 15 N. Find acceleration in m/s².",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-023",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Work Power and Energy",
+      "statement": "A spring of k=100 N/m is compressed by 0.2 m. Stored energy in J is",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-024",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Centre of Mass",
+      "statement": "A 1 kg body moving at 10 m/s is brought to rest. Work by braking force in J is",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-025",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Collisions",
+      "statement": "A 100 W heater runs for 20 s. Energy supplied in J is",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-001",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Atomic Structure",
+      "statement": "Number of protons in an atom with atomic number 17 is",
+      "options": [
+        "17",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-002",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Atomic Structure",
+      "statement": "Maximum electrons in the n=3 shell is",
+      "options": [
+        "18",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-003",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Atomic Structure",
+      "statement": "For an electron, the azimuthal quantum number for a 3p orbital is",
+      "options": [
+        "1",
+        "12",
+        "8",
+        "24"
+      ]
+    },
+    {
+      "id": "CHE-004",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Periodic Properties",
+      "statement": "Across a period, effective nuclear charge generally",
+      "options": [
+        "increases",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-005",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Periodic Properties",
+      "statement": "The most electronegative element is",
+      "options": [
+        "fluorine",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-006",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Bonding",
+      "statement": "Hybridisation of carbon in methane is",
+      "options": [
+        "sp3",
+        "12",
+        "8",
+        "24"
+      ]
+    },
+    {
+      "id": "CHE-007",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Bonding",
+      "statement": "The shape of NH3 is",
+      "options": [
+        "trigonal pyramidal",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-008",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Mole Concept",
+      "statement": "Moles in 18 g of water are",
+      "options": [
+        "1",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-009",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Mole Concept",
+      "statement": "Number of molecules in 0.5 mol is approximately",
+      "options": [
+        "3.011e23",
+        "12",
+        "8",
+        "24"
+      ]
+    },
+    {
+      "id": "CHE-010",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Gaseous State",
+      "statement": "At STP in the ideal molar-volume convention 22.4 L, moles in 11.2 L gas are",
+      "options": [
+        "0.5",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-011",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Gaseous State",
+      "statement": "For an ideal gas at constant temperature, PV is",
+      "options": [
+        "constant",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-012",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Thermodynamics",
+      "statement": "If 2 mol ideal gas is heated at constant pressure by 10 K, work in units of R joule is",
+      "options": [
+        "20",
+        "12",
+        "8",
+        "24"
+      ]
+    },
+    {
+      "id": "CHE-013",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Thermodynamics",
+      "statement": "For a system, ΔU=Q−W. If Q=50 J and W=20 J, ΔU is",
+      "options": [
+        "30",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-014",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "IUPAC Nomenclature",
+      "statement": "IUPAC name of CH3CH2OH is",
+      "options": [
+        "ethanol",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-015",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "GOC",
+      "statement": "The functional group in CH3COOH is",
+      "options": [
+        "carboxyl",
+        "12",
+        "8",
+        "24"
+      ]
+    },
+    {
+      "id": "CHE-016",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Bonding",
+      "statement": "The number of sigma bonds in ethene is",
+      "options": [
+        "5",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-017",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Bonding",
+      "statement": "The number of pi bonds in ethyne is",
+      "options": [
+        "2",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-018",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Mole Concept",
+      "statement": "Oxidation state of oxygen in H2O2 is",
+      "options": [
+        "-1",
+        "12",
+        "8",
+        "24"
+      ]
+    },
+    {
+      "id": "CHE-019",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Mole Concept",
+      "statement": "Molar mass of CO2 in g mol−1 is",
+      "options": [
+        "44",
+        "16",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "CHE-020",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Gaseous State",
+      "statement": "For 1 mol ideal gas at fixed volume, doubling absolute temperature doubles",
+      "options": [
+        "pressure",
+        "20",
+        "4",
+        "14"
+      ]
+    },
+    {
+      "id": "CHE-021",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Mole Concept",
+      "statement": "A sample contains 0.2 mol solute in 1 L solution. Molarity in mol L−1 is",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-022",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Atomic Structure",
+      "statement": "The p subshell can accommodate a maximum of electrons equal to",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-023",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Chemical Bonding",
+      "statement": "Bond order of N2 by MO theory is",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-024",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "GOC",
+      "statement": "A carbon attached to four different groups is called",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-025",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "IUPAC Nomenclature",
+      "statement": "In CH3−CH(CH3)−CH2OH, the parent chain containing OH has how many carbons",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-001",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Basic Maths",
+      "statement": "If x+1/x=3, then x²+1/x² equals",
+      "options": [
+        "7",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-002",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Quadratic Equations",
+      "statement": "Roots of x²−5x+6=0 have sum",
+      "options": [
+        "5",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-003",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Quadratic Equations",
+      "statement": "Number of real roots of x²+1=0 is",
+      "options": [
+        "0",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-004",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Trigonometry",
+      "statement": "If sinθ=3/5 and θ is acute, cosθ is",
+      "options": [
+        "0.8",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-005",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Sequence and Series",
+      "statement": "The sum of first 10 positive integers is",
+      "options": [
+        "55",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-006",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Sequence and Series",
+      "statement": "The 5th term of GP 2,6,18,... is",
+      "options": [
+        "162",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-007",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Permutations and Combinations",
+      "statement": "Number of ways to arrange 4 distinct objects is",
+      "options": [
+        "24",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-008",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Binomial Theorem",
+      "statement": "Coefficient of x² in (1+x)⁴ is",
+      "options": [
+        "6",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-009",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Coordinate Geometry",
+      "statement": "Distance between (0,0) and (3,4) is",
+      "options": [
+        "5",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-010",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Matrices and Determinants",
+      "statement": "Determinant of [[1,2],[3,4]] is",
+      "options": [
+        "-2",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-011",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Straight Lines",
+      "statement": "Slope of line through (1,2) and (3,6) is",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-012",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Functions",
+      "statement": "If f(x)=2x+1, then f(3) is",
+      "options": [
+        "7",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-013",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Equations and Inequations",
+      "statement": "For equation |x−2|=3, sum of roots is",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-014",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Trigonometry",
+      "statement": "If tanθ=1 and θ is acute, θ in degrees is",
+      "options": [
+        "45",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-015",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Sequence and Series",
+      "statement": "The sum of first n terms of AP with a=2,d=3,n=5 is",
+      "options": [
+        "40",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-016",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Permutations and Combinations",
+      "statement": "Value of 6C2 is",
+      "options": [
+        "15",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-017",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Binomial Theorem",
+      "statement": "Constant term in (x+2/x)² is",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-018",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Coordinate Geometry",
+      "statement": "Midpoint of (2,4) and (6,8) has x-coordinate",
+      "options": [
+        "4",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-019",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Matrices and Determinants",
+      "statement": "Trace of diagonal matrix diag(2,3,4) is",
+      "options": [
+        "9",
+        "2",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "MAT-020",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Functions",
+      "statement": "If f(x)=x², then f(−3) is",
+      "options": [
+        "9",
+        "3",
+        "5",
+        "12"
+      ]
+    },
+    {
+      "id": "MAT-021",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Equations and Inequations",
+      "statement": "Solve 3x−7=11. Enter x.",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-022",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Sequence and Series",
+      "statement": "If a sequence has nth term 3n+2, its 10th term is",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-023",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Permutations and Combinations",
+      "statement": "Number of diagonals in a hexagon is",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-024",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Coordinate Geometry",
+      "statement": "Area of triangle with base 8 and height 5 is",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-025",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Matrices and Determinants",
+      "statement": "If determinant of a 2×2 matrix is 0, the matrix is",
+      "tolerance": 0
+    }
+  ],
+  "answerKey": {
+    "PHY-001": {
+      "kind": "single",
+      "answer": 5
+    },
+    "PHY-002": {
+      "kind": "single",
+      "answer": 10
+    },
+    "PHY-003": {
+      "kind": "single",
+      "answer": 0
+    },
+    "PHY-004": {
+      "kind": "single",
+      "answer": -6
+    },
+    "PHY-005": {
+      "kind": "single",
+      "answer": 4
+    },
+    "PHY-006": {
+      "kind": "single",
+      "answer": 40
+    },
+    "PHY-007": {
+      "kind": "single",
+      "answer": 4.5
+    },
+    "PHY-008": {
+      "kind": "single",
+      "answer": -9
+    },
+    "PHY-009": {
+      "kind": "single",
+      "answer": 6
+    },
+    "PHY-010": {
+      "kind": "single",
+      "answer": 2
+    },
+    "PHY-011": {
+      "kind": "single",
+      "answer": 1
+    },
+    "PHY-012": {
+      "kind": "single",
+      "answer": 400
+    },
+    "PHY-013": {
+      "kind": "single",
+      "answer": 2.4
+    },
+    "PHY-014": {
+      "kind": "single",
+      "answer": 300
+    },
+    "PHY-015": {
+      "kind": "single",
+      "answer": 16
+    },
+    "PHY-016": {
+      "kind": "single",
+      "answer": 3
+    },
+    "PHY-017": {
+      "kind": "single",
+      "answer": 2
+    },
+    "PHY-018": {
+      "kind": "single",
+      "answer": 8
+    },
+    "PHY-019": {
+      "kind": "single",
+      "answer": 5
+    },
+    "PHY-020": {
+      "kind": "single",
+      "answer": -6
+    },
+    "PHY-021": {
+      "kind": "numerical",
+      "answer": 10
+    },
+    "PHY-022": {
+      "kind": "numerical",
+      "answer": 5
+    },
+    "PHY-023": {
+      "kind": "numerical",
+      "answer": 2
+    },
+    "PHY-024": {
+      "kind": "numerical",
+      "answer": -50
+    },
+    "PHY-025": {
+      "kind": "numerical",
+      "answer": 2000
+    },
+    "CHE-001": {
+      "kind": "single",
+      "answer": "17"
+    },
+    "CHE-002": {
+      "kind": "single",
+      "answer": "18"
+    },
+    "CHE-003": {
+      "kind": "single",
+      "answer": "1"
+    },
+    "CHE-004": {
+      "kind": "single",
+      "answer": "increases"
+    },
+    "CHE-005": {
+      "kind": "single",
+      "answer": "fluorine"
+    },
+    "CHE-006": {
+      "kind": "single",
+      "answer": "sp3"
+    },
+    "CHE-007": {
+      "kind": "single",
+      "answer": "trigonal pyramidal"
+    },
+    "CHE-008": {
+      "kind": "single",
+      "answer": "1"
+    },
+    "CHE-009": {
+      "kind": "single",
+      "answer": "3.011e23"
+    },
+    "CHE-010": {
+      "kind": "single",
+      "answer": "0.5"
+    },
+    "CHE-011": {
+      "kind": "single",
+      "answer": "constant"
+    },
+    "CHE-012": {
+      "kind": "single",
+      "answer": "20"
+    },
+    "CHE-013": {
+      "kind": "single",
+      "answer": "30"
+    },
+    "CHE-014": {
+      "kind": "single",
+      "answer": "ethanol"
+    },
+    "CHE-015": {
+      "kind": "single",
+      "answer": "carboxyl"
+    },
+    "CHE-016": {
+      "kind": "single",
+      "answer": "5"
+    },
+    "CHE-017": {
+      "kind": "single",
+      "answer": "2"
+    },
+    "CHE-018": {
+      "kind": "single",
+      "answer": "-1"
+    },
+    "CHE-019": {
+      "kind": "single",
+      "answer": "44"
+    },
+    "CHE-020": {
+      "kind": "single",
+      "answer": "pressure"
+    },
+    "CHE-021": {
+      "kind": "numerical",
+      "answer": "0.2"
+    },
+    "CHE-022": {
+      "kind": "numerical",
+      "answer": "6"
+    },
+    "CHE-023": {
+      "kind": "numerical",
+      "answer": "3"
+    },
+    "CHE-024": {
+      "kind": "numerical",
+      "answer": "stereogenic"
+    },
+    "CHE-025": {
+      "kind": "numerical",
+      "answer": "3"
+    },
+    "MAT-001": {
+      "kind": "single",
+      "answer": "7"
+    },
+    "MAT-002": {
+      "kind": "single",
+      "answer": "5"
+    },
+    "MAT-003": {
+      "kind": "single",
+      "answer": "0"
+    },
+    "MAT-004": {
+      "kind": "single",
+      "answer": "0.8"
+    },
+    "MAT-005": {
+      "kind": "single",
+      "answer": "55"
+    },
+    "MAT-006": {
+      "kind": "single",
+      "answer": "162"
+    },
+    "MAT-007": {
+      "kind": "single",
+      "answer": "24"
+    },
+    "MAT-008": {
+      "kind": "single",
+      "answer": "6"
+    },
+    "MAT-009": {
+      "kind": "single",
+      "answer": "5"
+    },
+    "MAT-010": {
+      "kind": "single",
+      "answer": "-2"
+    },
+    "MAT-011": {
+      "kind": "single",
+      "answer": "2"
+    },
+    "MAT-012": {
+      "kind": "single",
+      "answer": "7"
+    },
+    "MAT-013": {
+      "kind": "single",
+      "answer": "4"
+    },
+    "MAT-014": {
+      "kind": "single",
+      "answer": "45"
+    },
+    "MAT-015": {
+      "kind": "single",
+      "answer": "40"
+    },
+    "MAT-016": {
+      "kind": "single",
+      "answer": "15"
+    },
+    "MAT-017": {
+      "kind": "single",
+      "answer": "4"
+    },
+    "MAT-018": {
+      "kind": "single",
+      "answer": "4"
+    },
+    "MAT-019": {
+      "kind": "single",
+      "answer": "9"
+    },
+    "MAT-020": {
+      "kind": "single",
+      "answer": "9"
+    },
+    "MAT-021": {
+      "kind": "numerical",
+      "answer": "6"
+    },
+    "MAT-022": {
+      "kind": "numerical",
+      "answer": "32"
+    },
+    "MAT-023": {
+      "kind": "numerical",
+      "answer": "9"
+    },
+    "MAT-024": {
+      "kind": "numerical",
+      "answer": "20"
+    },
+    "MAT-025": {
+      "kind": "numerical",
+      "answer": "singular"
+    }
+  },
+  "solutions": {
+    "PHY-001": "3-4-5 triangle.",
+    "PHY-002": "v=u+at=0+2(5)=10 m/s.",
+    "PHY-003": "a=d²x/dt²=6t−12; at 2 s it is zero.",
+    "PHY-004": "Integral (4t−8)dt from 0 to 3 =18−24=−6 m.",
+    "PHY-005": "a=F/m=20/5=4 m/s².",
+    "PHY-006": "fmax=μN=0.4(100)=40 N.",
+    "PHY-007": "a=v²/r=9/2=4.5 m/s².",
+    "PHY-008": "W=ΔK=0−(1/2)(2)(9)=−9 J.",
+    "PHY-009": "xCOM=(2·0+3·10)/5=6 m.",
+    "PHY-010": "Momentum conservation: v=6/3=2 m/s.",
+    "PHY-011": "I=ML²/12=3·4/12=1 kg m².",
+    "PHY-012": "ΔU=Q−W=600−200=400 J.",
+    "PHY-013": "ΔL=αLΔT=0.0024 m=2.4 mm.",
+    "PHY-014": "At fixed gas identity, vrms ∝ √T; the proportionality factor is √300.",
+    "PHY-015": "K=½mv²=16 J.",
+    "PHY-016": "a=12/4=3 m/s².",
+    "PHY-017": "T=2u sinθ/g=2·20·0.5/10=2 s.",
+    "PHY-018": "W=∫3x²dx from 0 to 2=8 J.",
+    "PHY-019": "xCOM=(4·2+6·7)/10=5 m.",
+    "PHY-020": "J=m(vf−vi)=0.5(−12)=−6 N s.",
+    "PHY-021": "p=mv=10 kg m/s.",
+    "PHY-022": "a=F/m=15/3=5.",
+    "PHY-023": "U=½kx²=½·100·0.04=2.",
+    "PHY-024": "W=ΔK=0−50=−50.",
+    "PHY-025": "E=Pt=100·20=2000.",
+    "CHE-001": "Atomic number equals proton number.",
+    "CHE-002": "Maximum capacity=2n²=18.",
+    "CHE-003": "For p subshell, l=1.",
+    "CHE-004": "Nuclear charge increases while shielding changes less.",
+    "CHE-005": "Fluorine has the highest Pauling electronegativity.",
+    "CHE-006": "Four equivalent sigma bonds give tetrahedral sp³ hybridisation.",
+    "CHE-007": "One lone pair and three bond pairs give trigonal pyramidal geometry.",
+    "CHE-008": "n=m/M=18/18=1 mol.",
+    "CHE-009": "N=0.5 NA=3.011×10²³.",
+    "CHE-010": "n=V/22.4=0.5 mol.",
+    "CHE-011": "Boyle's law.",
+    "CHE-012": "W=nRΔT=20R J.",
+    "CHE-013": "First law gives 50−20=30 J.",
+    "CHE-014": "Two-carbon chain with alcohol suffix.",
+    "CHE-015": "Carboxylic acid contains −COOH.",
+    "CHE-016": "Ethene has four C−H sigma bonds and one C−C sigma bond.",
+    "CHE-017": "A triple bond contains one sigma and two pi bonds.",
+    "CHE-018": "Peroxides have oxygen oxidation state −1.",
+    "CHE-019": "12+2(16)=44.",
+    "CHE-020": "From PV=nRT, P∝T at fixed V,n.",
+    "CHE-021": "M=n/V=0.2/1.",
+    "CHE-022": "Three p orbitals, two electrons each.",
+    "CHE-023": "Bond order=(Nb−Na)/2=3.",
+    "CHE-024": "Such a tetrahedral carbon is a stereogenic centre.",
+    "CHE-025": "Longest chain containing OH has three carbons.",
+    "MAT-001": "Square: x²+2+1/x²=9, hence 7.",
+    "MAT-002": "Sum of roots=−b/a=5.",
+    "MAT-003": "Discriminant is negative.",
+    "MAT-004": "Using sin²θ+cos²θ=1 gives 4/5.",
+    "MAT-005": "n(n+1)/2=55.",
+    "MAT-006": "a r⁴=2·3⁴=162.",
+    "MAT-007": "4!=24.",
+    "MAT-008": "Binomial coefficient 4C2=6.",
+    "MAT-009": "Distance formula gives 5.",
+    "MAT-010": "1·4−2·3=−2.",
+    "MAT-011": "m=(6−2)/(3−1)=2.",
+    "MAT-012": "2·3+1=7.",
+    "MAT-013": "Roots are 5 and −1; sum 4.",
+    "MAT-014": "tan45°=1.",
+    "MAT-015": "S5=5/2[4+12]=40.",
+    "MAT-016": "6·5/2=15.",
+    "MAT-017": "Expansion x²+4+4/x².",
+    "MAT-018": "Midpoint x=(2+6)/2=4.",
+    "MAT-019": "Trace is sum of diagonal entries.",
+    "MAT-020": "(−3)²=9.",
+    "MAT-021": "3x=18, x=6.",
+    "MAT-022": "a10=3(10)+2=32.",
+    "MAT-023": "n(n−3)/2=6·3/2=9.",
+    "MAT-024": "Area=½·8·5=20.",
+    "MAT-025": "A square matrix with zero determinant is singular."
+  }
+}
