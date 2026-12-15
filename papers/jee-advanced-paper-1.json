@@ -1,0 +1,977 @@
+{
+  "canonicalVersion": 1,
+  "metadata": {
+    "title": "JEE Advanced — Paper 1 Full Syllabus",
+    "exam": "JEE Advanced",
+    "category": "JEE Advanced",
+    "language": "English",
+    "durationMinutes": 180,
+    "totalMarks": 180,
+    "paperNumber": 1
+  },
+  "configuration": {
+    "defaultMarking": {
+      "single": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      },
+      "multiple": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      }
+    },
+    "navigation": {
+      "freeSectionNavigation": true,
+      "revisitQuestions": true
+    }
+  },
+  "sections": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "subject": "Physics"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "subject": "Chemistry"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "subject": "Mathematics"
+    }
+  ],
+  "questions": [
+    {
+      "id": "PHY-001",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Vectors",
+      "statement": "Select all correct statements about vectors.",
+      "options": [
+        "The magnitude of a vector is a scalar.",
+        "A unit vector has magnitude one.",
+        "The dot product of perpendicular vectors is zero.",
+        "The cross product is commutative."
+      ]
+    },
+    {
+      "id": "PHY-002",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Kinematics",
+      "statement": "For motion with constant acceleration, select all correct relations.",
+      "options": [
+        "v=u+at",
+        "s=ut+½at²",
+        "v²−u²=2as",
+        "Displacement is always equal to distance."
+      ]
+    },
+    {
+      "id": "PHY-003",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Laws of Motion",
+      "statement": "A block is on a rough horizontal surface. Select all correct statements.",
+      "options": [
+        "Static friction adjusts up to its limiting value.",
+        "Kinetic friction acts during sliding.",
+        "Friction always opposes the velocity of the body.",
+        "The normal reaction is always equal to mg."
+      ]
+    },
+    {
+      "id": "PHY-004",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Work Power and Energy",
+      "statement": "Select all correct statements.",
+      "options": [
+        "Work by a conservative force over a closed path is zero.",
+        "Power is the rate of doing work.",
+        "Work-energy theorem relates net work to change in kinetic energy.",
+        "Potential energy is defined uniquely without a reference."
+      ]
+    },
+    {
+      "id": "PHY-005",
+      "sectionId": "physics",
+      "type": "matrix",
+      "answerType": "multiple",
+      "chapter": "Rotational Dynamics",
+      "statement": "Match each quantity with its rotational analogue.",
+      "mode": "interactive",
+      "matrix": {
+        "leftTitle": "Item",
+        "rightTitle": "Match",
+        "left": [
+          "Angular displacement",
+          "Angular velocity",
+          "Torque",
+          "Moment of inertia"
+        ],
+        "right": [
+          "Mass",
+          "Force",
+          "Linear displacement",
+          "Linear velocity"
+        ]
+      },
+      "marking": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      }
+    },
+    {
+      "id": "PHY-006",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Circular Motion",
+      "statement": "A particle moves with constant speed in a circle. Which quantity changes continuously?",
+      "options": [
+        "Speed",
+        "Kinetic energy",
+        "Velocity",
+        "Mass"
+      ]
+    },
+    {
+      "id": "PHY-007",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Centre of Mass",
+      "statement": "For an isolated system, the centre of mass moves with constant",
+      "options": [
+        "acceleration",
+        "velocity",
+        "angular velocity",
+        "kinetic energy"
+      ]
+    },
+    {
+      "id": "PHY-008",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Collisions",
+      "statement": "In a perfectly inelastic collision of two bodies, which quantity is conserved for an isolated system?",
+      "options": [
+        "Kinetic energy",
+        "Linear momentum",
+        "Mechanical energy",
+        "Speed of each body"
+      ]
+    },
+    {
+      "id": "PHY-009",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Thermodynamics",
+      "statement": "For an ideal gas undergoing an isothermal process, the change in internal energy is",
+      "options": [
+        "positive",
+        "negative",
+        "zero",
+        "equal to work always"
+      ]
+    },
+    {
+      "id": "PHY-010",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Heat Transfer",
+      "statement": "In steady one-dimensional conduction through a uniform slab, heat current is proportional to",
+      "options": [
+        "thickness",
+        "temperature difference",
+        "area inverse",
+        "thermal resistance"
+      ]
+    },
+    {
+      "id": "PHY-011",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Friction",
+      "statement": "A 5 kg block on a horizontal surface has coefficient of kinetic friction 0.2. Take g=10 m/s². Find the friction force in N.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-012",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Work Power and Energy",
+      "statement": "A 2 kg body speeds up from 3 m/s to 7 m/s. Find the net work in J.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-013",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Rotational Dynamics",
+      "statement": "A constant torque of 6 N m acts through angular displacement 5 rad. Find work in J.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-014",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Kinetic Theory",
+      "statement": "For an ideal gas, if absolute temperature changes from 300 K to 1200 K, by what factor does rms speed change?",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-015",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Thermal Expansion",
+      "statement": "A 1 m rod with α=2×10⁻⁵ K⁻¹ is heated by 50 K. Find its expansion in mm.",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-001",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Atomic Structure",
+      "statement": "Select all valid statements about quantum numbers.",
+      "options": [
+        "For a given n, l can range from 0 to n−1.",
+        "For a given l, m_l ranges from −l to +l.",
+        "An orbital can hold at most two electrons with opposite spins.",
+        "For n=2, l=2 is allowed."
+      ]
+    },
+    {
+      "id": "CHE-002",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Periodic Properties",
+      "statement": "Select all generally correct periodic trends.",
+      "options": [
+        "Atomic radius generally decreases across a period.",
+        "Electronegativity generally increases across a period.",
+        "Metallic character generally increases across a period.",
+        "First ionisation enthalpy is perfectly monotonic across every period."
+      ]
+    },
+    {
+      "id": "CHE-003",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Chemical Bonding",
+      "statement": "Select all correct statements.",
+      "options": [
+        "A sigma bond has cylindrical symmetry about the internuclear axis.",
+        "A pi bond arises from lateral overlap.",
+        "A double bond contains two sigma bonds.",
+        "Lone pairs influence molecular shape."
+      ]
+    },
+    {
+      "id": "CHE-004",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Mole Concept",
+      "statement": "Select all correct statements.",
+      "options": [
+        "One mole contains Avogadro's number of entities.",
+        "Molarity depends on solution volume.",
+        "Molality depends on solvent mass.",
+        "Empirical formula always equals molecular formula."
+      ]
+    },
+    {
+      "id": "CHE-005",
+      "sectionId": "chemistry",
+      "type": "matrix",
+      "answerType": "multiple",
+      "chapter": "GOC",
+      "statement": "Match the species with the stated electronic feature.",
+      "mode": "interactive",
+      "matrix": {
+        "leftTitle": "Item",
+        "rightTitle": "Match",
+        "left": [
+          "Carbocation",
+          "Carbanion",
+          "Free radical",
+          "Alkene carbon"
+        ],
+        "right": [
+          "Electron-deficient",
+          "Lone pair-bearing",
+          "Unpaired electron",
+          "sp² hybridised"
+        ]
+      },
+      "marking": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      }
+    },
+    {
+      "id": "CHE-006",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Gaseous State",
+      "statement": "For an ideal gas, compressibility factor Z is",
+      "options": [
+        "0",
+        "1",
+        "greater than 2 always",
+        "temperature dependent only"
+      ]
+    },
+    {
+      "id": "CHE-007",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Thermodynamics",
+      "statement": "At constant pressure, the heat exchanged by a system equals change in",
+      "options": [
+        "internal energy",
+        "enthalpy",
+        "entropy",
+        "Gibbs energy"
+      ]
+    },
+    {
+      "id": "CHE-008",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "IUPAC Nomenclature",
+      "statement": "The correct IUPAC name of CH3CH(CH3)CH2OH is",
+      "options": [
+        "2-methylpropan-1-ol",
+        "2-methylpropan-2-ol",
+        "butan-2-ol",
+        "propan-1-ol"
+      ]
+    },
+    {
+      "id": "CHE-009",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "GOC",
+      "statement": "Which effect stabilises a carbocation adjacent to an alkyl group?",
+      "options": [
+        "+I effect",
+        "−I effect only",
+        "steric repulsion",
+        "hydrogen bonding"
+      ]
+    },
+    {
+      "id": "CHE-010",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Bonding",
+      "statement": "The molecular geometry of XeF4 is",
+      "options": [
+        "tetrahedral",
+        "square planar",
+        "trigonal pyramidal",
+        "linear"
+      ]
+    },
+    {
+      "id": "CHE-011",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Mole Concept",
+      "statement": "How many moles are present in 22 g of CO2? (M=44 g mol−1)",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-012",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Atomic Structure",
+      "statement": "How many orbitals are present in the n=3 shell?",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-013",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Chemical Bonding",
+      "statement": "Find the bond order of O2+ using the usual MO result for O2 bond order 2.",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-014",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Gaseous State",
+      "statement": "At constant pressure, a gas occupies 2 L at 300 K. Find its volume in L at 450 K.",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-015",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Chemical Thermodynamics",
+      "statement": "A system absorbs 100 J heat and does 35 J work. Find ΔU in J.",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-001",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Trigonometry",
+      "statement": "Select all identities valid for every real x.",
+      "options": [
+        "sin²x+cos²x=1",
+        "1+tan²x=sec²x where defined",
+        "sin(−x)=sin x",
+        "cos(−x)=cos x"
+      ]
+    },
+    {
+      "id": "MAT-002",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Quadratic Equations",
+      "statement": "For a quadratic with real coefficients and discriminant D, select all correct statements.",
+      "options": [
+        "D>0 gives two distinct real roots.",
+        "D=0 gives equal real roots.",
+        "D<0 gives no real roots.",
+        "Sum of roots is c/a."
+      ]
+    },
+    {
+      "id": "MAT-003",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Sequence and Series",
+      "statement": "For a finite arithmetic progression, select all correct statements.",
+      "options": [
+        "Consecutive differences are equal.",
+        "The nth term is a+(n−1)d.",
+        "The sum is n/2 times first plus last term.",
+        "The common ratio is constant."
+      ]
+    },
+    {
+      "id": "MAT-004",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Permutations and Combinations",
+      "statement": "Select all correct statements.",
+      "options": [
+        "nPr=n!/(n−r)!",
+        "nCr=n!/[r!(n−r)!]",
+        "nCr=nC(n−r)",
+        "nP0=0"
+      ]
+    },
+    {
+      "id": "MAT-005",
+      "sectionId": "mathematics",
+      "type": "matrix",
+      "answerType": "multiple",
+      "chapter": "Coordinate Geometry",
+      "statement": "Match each conic/geometry object with its defining feature.",
+      "mode": "interactive",
+      "matrix": {
+        "leftTitle": "Item",
+        "rightTitle": "Match",
+        "left": [
+          "Circle",
+          "Straight line",
+          "Triangle centroid",
+          "Midpoint"
+        ],
+        "right": [
+          "Equal distance from a fixed centre",
+          "First-degree equation in x,y",
+          "Intersection of medians",
+          "Average of endpoint coordinates"
+        ]
+      },
+      "marking": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      }
+    },
+    {
+      "id": "MAT-006",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Matrices and Determinants",
+      "statement": "If A is a square matrix and det(A)≠0, then A is",
+      "options": [
+        "singular",
+        "non-invertible",
+        "invertible",
+        "necessarily symmetric"
+      ]
+    },
+    {
+      "id": "MAT-007",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Functions",
+      "statement": "The domain of f(x)=√(x−2) over real numbers is",
+      "options": [
+        "x<2",
+        "x≤2",
+        "x≥2",
+        "all real x"
+      ]
+    },
+    {
+      "id": "MAT-008",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Binomial Theorem",
+      "statement": "The coefficient of x³ in (1+x)⁵ is",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ]
+    },
+    {
+      "id": "MAT-009",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Straight Lines",
+      "statement": "The slope of a line perpendicular to a line of slope 2 is",
+      "options": [
+        "2",
+        "−2",
+        "1/2",
+        "−1/2"
+      ]
+    },
+    {
+      "id": "MAT-010",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Equations and Inequations",
+      "statement": "The solution set of x²<9 is",
+      "options": [
+        "x<−3",
+        "x>3",
+        "−3<x<3",
+        "x≤−3 or x≥3"
+      ]
+    },
+    {
+      "id": "MAT-011",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Permutations and Combinations",
+      "statement": "Evaluate 8C2.",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-012",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Sequence and Series",
+      "statement": "Find the sum of the first 12 positive integers.",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-013",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Matrices and Determinants",
+      "statement": "Find the determinant of [[4,1],[2,3]].",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-014",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Coordinate Geometry",
+      "statement": "Find the distance between (1,2) and (4,6).",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-015",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Basic Maths",
+      "statement": "Solve 2x²−8=0 for the positive root.",
+      "tolerance": 0
+    }
+  ],
+  "answerKey": {
+    "PHY-001": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "PHY-002": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "PHY-003": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B"
+      ]
+    },
+    "PHY-004": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "PHY-005": {
+      "kind": "matrix",
+      "answer": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    "PHY-006": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "PHY-007": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "PHY-008": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "PHY-009": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "PHY-010": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "PHY-011": {
+      "kind": "numerical",
+      "answer": 10
+    },
+    "PHY-012": {
+      "kind": "numerical",
+      "answer": 40
+    },
+    "PHY-013": {
+      "kind": "numerical",
+      "answer": 30
+    },
+    "PHY-014": {
+      "kind": "numerical",
+      "answer": 2
+    },
+    "PHY-015": {
+      "kind": "numerical",
+      "answer": 1
+    },
+    "CHE-001": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "CHE-002": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B"
+      ]
+    },
+    "CHE-003": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "CHE-004": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "CHE-005": {
+      "kind": "matrix",
+      "answer": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ]
+    },
+    "CHE-006": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-007": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-008": {
+      "kind": "single",
+      "answer": "A"
+    },
+    "CHE-009": {
+      "kind": "single",
+      "answer": "A"
+    },
+    "CHE-010": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-011": {
+      "kind": "numerical",
+      "answer": 0.5
+    },
+    "CHE-012": {
+      "kind": "numerical",
+      "answer": 9
+    },
+    "CHE-013": {
+      "kind": "numerical",
+      "answer": 2.5
+    },
+    "CHE-014": {
+      "kind": "numerical",
+      "answer": 3
+    },
+    "CHE-015": {
+      "kind": "numerical",
+      "answer": 65
+    },
+    "MAT-001": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "MAT-002": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "MAT-003": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "MAT-004": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "MAT-005": {
+      "kind": "matrix",
+      "answer": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ]
+    },
+    "MAT-006": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "MAT-007": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "MAT-008": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "MAT-009": {
+      "kind": "single",
+      "answer": "D"
+    },
+    "MAT-010": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "MAT-011": {
+      "kind": "numerical",
+      "answer": 28
+    },
+    "MAT-012": {
+      "kind": "numerical",
+      "answer": 78
+    },
+    "MAT-013": {
+      "kind": "numerical",
+      "answer": 10
+    },
+    "MAT-014": {
+      "kind": "numerical",
+      "answer": 5
+    },
+    "MAT-015": {
+      "kind": "numerical",
+      "answer": 2
+    }
+  },
+  "solutions": {
+    "PHY-001": "Magnitude is scalar; unit vectors have unit magnitude; perpendicular dot product is zero. Cross product is anti-commutative.",
+    "PHY-002": "The first three are constant-acceleration equations. Displacement need not equal path length.",
+    "PHY-003": "Static friction opposes impending relative motion; kinetic friction acts during sliding. Friction opposes relative motion at contact, not necessarily the body's velocity; normal need not equal mg.",
+    "PHY-004": "The first three are standard results. Potential energy is defined relative to a chosen reference.",
+    "PHY-005": "Angular displacement ↔ linear displacement; angular velocity ↔ linear velocity; torque ↔ force; moment of inertia ↔ mass.",
+    "PHY-006": "Velocity changes direction continuously although speed remains constant.",
+    "PHY-007": "With zero external force, total momentum and centre-of-mass velocity remain constant.",
+    "PHY-008": "Linear momentum is conserved; kinetic energy is not.",
+    "PHY-009": "Internal energy of an ideal gas depends only on temperature.",
+    "PHY-010": "H=kAΔT/L.",
+    "PHY-011": "f=μN=0.2×5×10=10 N.",
+    "PHY-012": "W=ΔK=½×2×(49−9)=40 J.",
+    "PHY-013": "W=τθ=6×5=30 J.",
+    "PHY-014": "vrms∝√T; ratio=√(1200/300)=2.",
+    "PHY-015": "ΔL=αLΔT=0.001 m=1 mm.",
+    "CHE-001": "A, B and C are correct. For n=2, l can only be 0 or 1.",
+    "CHE-002": "Atomic radius generally decreases and electronegativity generally increases; metallic character decreases. Ionisation enthalpy has exceptions.",
+    "CHE-003": "A double bond contains one sigma and one pi bond; lone pairs affect geometry.",
+    "CHE-004": "The empirical formula is the simplest whole-number ratio and need not equal the molecular formula.",
+    "CHE-005": "Carbocations are electron-deficient; carbanions bear a lone pair; radicals have an unpaired electron; alkene carbons are sp².",
+    "CHE-006": "For an ideal gas PV=nRT, so Z=PV/nRT=1.",
+    "CHE-007": "At constant pressure with only PV work, qp=ΔH.",
+    "CHE-008": "The longest chain containing OH has three carbons; numbering from OH gives 2-methylpropan-1-ol.",
+    "CHE-009": "Alkyl groups donate electron density by +I effect and hyperconjugation.",
+    "CHE-010": "Six electron domains: four bond pairs and two opposite lone pairs; molecular shape is square planar.",
+    "CHE-011": "n=m/M=22/44=0.5 mol.",
+    "CHE-012": "Number of orbitals in shell n is n²=9.",
+    "CHE-013": "Removing one electron from antibonding π* orbital increases bond order by 0.5.",
+    "CHE-014": "V2=V1T2/T1=2×450/300=3 L.",
+    "CHE-015": "ΔU=Q−W=100−35=65 J.",
+    "MAT-001": "Sine is odd and cosine is even; the first, second and fourth statements are valid.",
+    "MAT-002": "Sum of roots is −b/a, not c/a.",
+    "MAT-003": "An AP has constant difference; common ratio characterises a GP.",
+    "MAT-004": "nP0=1.",
+    "MAT-005": "These are the defining properties of the listed objects.",
+    "MAT-006": "A square matrix is invertible exactly when its determinant is nonzero.",
+    "MAT-007": "The radicand must be nonnegative: x−2≥0.",
+    "MAT-008": "Coefficient is 5C3=10.",
+    "MAT-009": "Perpendicular slopes satisfy m1m2=−1.",
+    "MAT-010": "The quadratic is negative between its roots.",
+    "MAT-011": "8C2=8×7/2=28.",
+    "MAT-012": "S=12×13/2=78.",
+    "MAT-013": "4×3−1×2=10.",
+    "MAT-014": "Distance=√(3²+4²)=5.",
+    "MAT-015": "x²=4; positive root is 2."
+  }
+}
