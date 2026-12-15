@@ -143,6 +143,7 @@ function App() {
         </a>
         <div className="topbar-meta">
           <span className="local-indicator"><span /> LOCAL PROCESSING</span>
+          <button className="theme-button" type="button" onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? "Light mode" : "Dark mode"}</button>
           <span className="version-tag">v0.1.0</span>
         </div>
       </header>
