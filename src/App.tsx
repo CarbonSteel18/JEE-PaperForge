@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { importCanonicalJson } from "./import/canonical-json";
 import { importPaperBundle, MAX_ZIP_BUNDLE_BYTES } from "./import/paper-bundle";
 import { exportTargetV1 } from "./export/target-v1";
@@ -13,6 +13,15 @@ type Diagnostic = {
 };
 
 function App() {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try { return localStorage.getItem("jee-test-theme") === "dark" ? "dark" : "light"; }
+    catch { return "light"; }
+  });
+  useEffect(() => {
+    document.body.setAttribute("data-theme", theme);
+    try { localStorage.setItem("jee-test-theme", theme); } catch { /* Theme remains active for this session. */ }
+    document.dispatchEvent(new CustomEvent("jee-theme-change", { detail: { theme } }));
+  }, [theme]);
   const [source, setSource] = useState("");
   const [paper, setPaper] = useState<CanonicalPaper | null>(null);
   const [diagnostics, setDiagnostics] = useState<Diagnostic[]>([]);
@@ -333,7 +342,7 @@ function App() {
 
       <footer className="footer">
         <span>JEE PAPERFORGE <i>/</i> v0.1.0</span>
-        <span>Built for precision, not guesswork.</span>
+        <span>Paper validation and JSON export.</span>
       </footer>
     </main>
   );
