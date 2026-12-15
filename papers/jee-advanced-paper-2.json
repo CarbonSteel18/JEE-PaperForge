@@ -1,0 +1,979 @@
+{
+  "canonicalVersion": 1,
+  "metadata": {
+    "title": "JEE Advanced — Paper 2 Full Syllabus",
+    "exam": "JEE Advanced",
+    "category": "JEE Advanced",
+    "language": "English",
+    "durationMinutes": 180,
+    "totalMarks": 180,
+    "paperNumber": 2
+  },
+  "configuration": {
+    "defaultMarking": {
+      "single": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      },
+      "multiple": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 0
+      }
+    },
+    "navigation": {
+      "freeSectionNavigation": true,
+      "revisitQuestions": true
+    }
+  },
+  "sections": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "subject": "Physics"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "subject": "Chemistry"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "subject": "Mathematics"
+    }
+  ],
+  "questions": [
+    {
+      "id": "PHY-001",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Kinematics",
+      "statement": "A particle moves in one dimension. Select all correct statements.",
+      "options": [
+        "Velocity is the time derivative of position.",
+        "Acceleration is the time derivative of velocity.",
+        "The area under a velocity-time graph gives displacement.",
+        "The slope of a position-time graph gives acceleration."
+      ]
+    },
+    {
+      "id": "PHY-002",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Friction",
+      "statement": "Select all correct statements about limiting friction.",
+      "options": [
+        "It is the maximum possible static friction.",
+        "It is proportional to normal reaction in the Coulomb model.",
+        "It acts only after sliding begins.",
+        "Its direction opposes impending relative motion."
+      ]
+    },
+    {
+      "id": "PHY-003",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Circular Motion",
+      "statement": "For uniform circular motion, select all correct statements.",
+      "options": [
+        "Angular speed is constant.",
+        "Acceleration is directed towards the centre.",
+        "Velocity is constant.",
+        "Centripetal force does no work."
+      ]
+    },
+    {
+      "id": "PHY-004",
+      "sectionId": "physics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Centre of Mass",
+      "statement": "For a system of particles, select all correct statements.",
+      "options": [
+        "Internal forces cannot change total linear momentum.",
+        "External net force equals total mass times COM acceleration.",
+        "COM depends on mass distribution.",
+        "COM must lie inside the material of the system."
+      ]
+    },
+    {
+      "id": "PHY-005",
+      "sectionId": "physics",
+      "type": "matrix",
+      "answerType": "multiple",
+      "chapter": "Thermodynamics",
+      "statement": "Match the process with the constrained quantity.",
+      "mode": "interactive",
+      "matrix": {
+        "leftTitle": "Item",
+        "rightTitle": "Match",
+        "left": [
+          "Isothermal",
+          "Isochoric",
+          "Isobaric",
+          "Adiabatic"
+        ],
+        "right": [
+          "Temperature constant",
+          "Volume constant",
+          "Pressure constant",
+          "No heat exchange"
+        ]
+      },
+      "marking": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      }
+    },
+    {
+      "id": "PHY-006",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Work Power and Energy",
+      "statement": "A conservative force has work that is",
+      "options": [
+        "path dependent",
+        "independent of path",
+        "always zero",
+        "always negative"
+      ]
+    },
+    {
+      "id": "PHY-007",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Linear Momentum and Collisions",
+      "statement": "The coefficient of restitution for a perfectly elastic head-on collision is",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "greater than 1"
+      ]
+    },
+    {
+      "id": "PHY-008",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Rotational Dynamics",
+      "statement": "Angular momentum of a particle about a point is",
+      "options": [
+        "r·p",
+        "r×p",
+        "p×p",
+        "r/p"
+      ]
+    },
+    {
+      "id": "PHY-009",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Calorimetry",
+      "statement": "Heat required to raise temperature of mass m by ΔT is",
+      "options": [
+        "mcΔT",
+        "mL",
+        "m/ΔT",
+        "c/(mΔT)"
+      ]
+    },
+    {
+      "id": "PHY-010",
+      "sectionId": "physics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Kinetic Theory of Gases",
+      "statement": "At the same temperature, two ideal gases have equal",
+      "options": [
+        "rms speeds",
+        "average kinetic energy per molecule",
+        "molecular masses",
+        "densities"
+      ]
+    },
+    {
+      "id": "PHY-011",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Kinematics",
+      "statement": "A particle starts from rest and accelerates at 3 m/s² for 4 s. Find displacement in m.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-012",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Circular Motion",
+      "statement": "A 1 kg mass moves at 6 m/s in a circle of radius 3 m. Find centripetal force in N.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-013",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Centre of Mass",
+      "statement": "Two masses 2 kg and 6 kg are at x=0 m and x=4 m. Find x-coordinate of COM in m.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-014",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Thermal Expansion",
+      "statement": "A 2 m rod has α=1×10⁻⁵ K⁻¹ and is heated by 100 K. Find expansion in mm.",
+      "tolerance": 0
+    },
+    {
+      "id": "PHY-015",
+      "sectionId": "physics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Thermodynamics and Heat Transfer",
+      "statement": "An ideal gas absorbs 250 J heat and does 90 J work. Find its change in internal energy in J.",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-001",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Atomic Structure",
+      "statement": "Select all correct statements about orbitals.",
+      "options": [
+        "An s orbital is spherical in shape.",
+        "A p subshell has three orbitals.",
+        "A d subshell has five orbitals.",
+        "The principal quantum number n can be zero."
+      ]
+    },
+    {
+      "id": "CHE-002",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Periodic Properties",
+      "statement": "Select all correct statements.",
+      "options": [
+        "Cations are generally smaller than their parent atoms.",
+        "Anions are generally larger than their parent atoms.",
+        "Across a period, effective nuclear charge generally rises.",
+        "Down a group, number of occupied shells decreases."
+      ]
+    },
+    {
+      "id": "CHE-003",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Chemical Bonding",
+      "statement": "Select all correct statements about VSEPR.",
+      "options": [
+        "Lone pairs generally repel more strongly than bond pairs.",
+        "Linear AX2 has a bond angle of 180°.",
+        "Trigonal planar AX3 has ideal bond angles of 120°.",
+        "Tetrahedral AX4 has ideal bond angles of 90°."
+      ]
+    },
+    {
+      "id": "CHE-004",
+      "sectionId": "chemistry",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "GOC",
+      "statement": "Select all correct statements.",
+      "options": [
+        "Resonance delocalises electrons.",
+        "Inductive effect is transmitted through sigma bonds.",
+        "Hyperconjugation involves delocalisation of sigma electrons.",
+        "A carbocation is generally electron-rich."
+      ]
+    },
+    {
+      "id": "CHE-005",
+      "sectionId": "chemistry",
+      "type": "matrix",
+      "answerType": "multiple",
+      "chapter": "IUPAC Nomenclature",
+      "statement": "Match the functional group with its suffix when it is the principal characteristic group.",
+      "mode": "interactive",
+      "matrix": {
+        "leftTitle": "Item",
+        "rightTitle": "Match",
+        "left": [
+          "−OH",
+          "−CHO",
+          "−COOH",
+          ">C=O"
+        ],
+        "right": [
+          "ol",
+          "al",
+          "oic acid",
+          "one"
+        ]
+      },
+      "marking": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      }
+    },
+    {
+      "id": "CHE-006",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Mole Concept",
+      "statement": "The limiting reagent is the reactant that",
+      "options": [
+        "has the largest molar mass",
+        "is consumed first according to stoichiometry",
+        "is always present in the smallest mass",
+        "acts as a catalyst"
+      ]
+    },
+    {
+      "id": "CHE-007",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Gaseous State",
+      "statement": "For a real gas, deviation from ideal behaviour is usually greatest at",
+      "options": [
+        "low pressure and high temperature",
+        "high pressure and low temperature",
+        "low pressure and low temperature",
+        "high temperature only"
+      ]
+    },
+    {
+      "id": "CHE-008",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Thermodynamics",
+      "statement": "For a spontaneous process at constant T and P, ΔG is",
+      "options": [
+        "positive",
+        "negative",
+        "zero always",
+        "equal to ΔH"
+      ]
+    },
+    {
+      "id": "CHE-009",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "GOC",
+      "statement": "Which is the strongest acid among these?",
+      "options": [
+        "ethanol",
+        "phenol",
+        "ethane",
+        "ethyne"
+      ]
+    },
+    {
+      "id": "CHE-010",
+      "sectionId": "chemistry",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Chemical Bonding",
+      "statement": "Which species is isoelectronic with CO?",
+      "options": [
+        "N2",
+        "O2",
+        "NO",
+        "CO2"
+      ]
+    },
+    {
+      "id": "CHE-011",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Mole Concept",
+      "statement": "A compound contains 40% C, 6.67% H and 53.33% O by mass. Using atomic masses 12,1,16, find the empirical formula mass.",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-012",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Atomic Structure",
+      "statement": "How many electrons can be accommodated in the n=4 shell?",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-013",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Chemical Bonding",
+      "statement": "How many lone pairs are present on the central atom in H2O?",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-014",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Gaseous State",
+      "statement": "A gas has volume 5 L at 1 atm. At constant temperature, find its volume in L at 2.5 atm.",
+      "tolerance": 0
+    },
+    {
+      "id": "CHE-015",
+      "sectionId": "chemistry",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Chemical Thermodynamics",
+      "statement": "For a reaction, ΔH=−40 kJ mol−1 and ΔS=−100 J mol−1 K−1. At what temperature in K is ΔG=0?",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-001",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Trigonometric Equations",
+      "statement": "Select all solutions of sin x=0 in the real numbers.",
+      "options": [
+        "x=nπ, n∈Z",
+        "x=2nπ, n∈Z only",
+        "x=π/2+nπ",
+        "x=−nπ, n∈Z"
+      ]
+    },
+    {
+      "id": "MAT-002",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Sequence and Series",
+      "statement": "For a positive geometric progression, select all correct statements.",
+      "options": [
+        "Consecutive term ratio is constant.",
+        "The nth term is ar^(n−1).",
+        "If r=1, all terms are equal.",
+        "Its common difference is constant."
+      ]
+    },
+    {
+      "id": "MAT-003",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Binomial Theorem",
+      "statement": "For nonnegative integer n, select all correct statements.",
+      "options": [
+        "The expansion of (1+x)^n has n+1 terms.",
+        "The sum of coefficients is 2^n.",
+        "The coefficient of x^r is nCr.",
+        "The constant term is always n."
+      ]
+    },
+    {
+      "id": "MAT-004",
+      "sectionId": "mathematics",
+      "type": "multiple",
+      "answerType": "multiple",
+      "chapter": "Matrices and Determinants",
+      "statement": "Select all correct statements.",
+      "options": [
+        "det(AB)=det(A)det(B) for square matrices of same order.",
+        "det(Aᵀ)=det(A).",
+        "A matrix with zero determinant is singular.",
+        "For every square A, A+Aᵀ is skew-symmetric."
+      ]
+    },
+    {
+      "id": "MAT-005",
+      "sectionId": "mathematics",
+      "type": "matrix",
+      "answerType": "multiple",
+      "chapter": "Permutations and Combinations",
+      "statement": "Match the expression with its value for n=5.",
+      "mode": "interactive",
+      "matrix": {
+        "leftTitle": "Item",
+        "rightTitle": "Match",
+        "left": [
+          "5P1",
+          "5C1",
+          "5P2",
+          "5C2"
+        ],
+        "right": [
+          "5",
+          "10",
+          "20",
+          "10"
+        ]
+      },
+      "marking": {
+        "correct": 4,
+        "wrong": -1,
+        "wrongMode": "flat",
+        "partialPerCorrect": 1
+      }
+    },
+    {
+      "id": "MAT-006",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Quadratic Equations",
+      "statement": "If the roots of x²−7x+k=0 are equal, k is",
+      "options": [
+        "7",
+        "49/4",
+        "14",
+        "0"
+      ]
+    },
+    {
+      "id": "MAT-007",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Straight Lines",
+      "statement": "The distance of point (3,4) from the x-axis is",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "id": "MAT-008",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Functions",
+      "statement": "If f(x)=x² and g(x)=x+1, then (f∘g)(2) is",
+      "options": [
+        "5",
+        "8",
+        "9",
+        "16"
+      ]
+    },
+    {
+      "id": "MAT-009",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Coordinate Geometry",
+      "statement": "The centroid of triangle with vertices (0,0), (6,0), (0,3) is",
+      "options": [
+        "(2,1)",
+        "(3,1)",
+        "(2,3)",
+        "(6,3)"
+      ]
+    },
+    {
+      "id": "MAT-010",
+      "sectionId": "mathematics",
+      "type": "single",
+      "answerType": "single",
+      "chapter": "Basic Maths",
+      "statement": "For positive a,b, AM≥GM is equivalent to",
+      "options": [
+        "a+b≥2√ab",
+        "a+b≤2√ab",
+        "ab≥a²+b²",
+        "a=b always"
+      ]
+    },
+    {
+      "id": "MAT-011",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Permutations and Combinations",
+      "statement": "How many distinct arrangements can be made from the letters of LEVEL?",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-012",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Binomial Theorem",
+      "statement": "Find the coefficient of x² in (2+x)^4.",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-013",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Matrices and Determinants",
+      "statement": "Find the determinant of [[2,3],[5,7]].",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-014",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Straight Lines",
+      "statement": "Find the x-intercept of 2x+3y=12.",
+      "tolerance": 0
+    },
+    {
+      "id": "MAT-015",
+      "sectionId": "mathematics",
+      "type": "numerical",
+      "answerType": "numerical",
+      "chapter": "Trigonometric Ratio and Identities",
+      "statement": "If tan θ=3/4 and θ is acute, find 5 sin θ.",
+      "tolerance": 0
+    }
+  ],
+  "answerKey": {
+    "PHY-001": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "PHY-002": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "PHY-003": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "PHY-004": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "PHY-005": {
+      "kind": "matrix",
+      "answer": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ]
+    },
+    "PHY-006": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "PHY-007": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "PHY-008": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "PHY-009": {
+      "kind": "single",
+      "answer": "A"
+    },
+    "PHY-010": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "PHY-011": {
+      "kind": "numerical",
+      "answer": 24
+    },
+    "PHY-012": {
+      "kind": "numerical",
+      "answer": 12
+    },
+    "PHY-013": {
+      "kind": "numerical",
+      "answer": 3
+    },
+    "PHY-014": {
+      "kind": "numerical",
+      "answer": 2
+    },
+    "PHY-015": {
+      "kind": "numerical",
+      "answer": 160
+    },
+    "CHE-001": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "CHE-002": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "CHE-003": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "CHE-004": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "CHE-005": {
+      "kind": "matrix",
+      "answer": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ]
+    },
+    "CHE-006": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-007": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-008": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-009": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "CHE-010": {
+      "kind": "single",
+      "answer": "A"
+    },
+    "CHE-011": {
+      "kind": "numerical",
+      "answer": 30
+    },
+    "CHE-012": {
+      "kind": "numerical",
+      "answer": 32
+    },
+    "CHE-013": {
+      "kind": "numerical",
+      "answer": 2
+    },
+    "CHE-014": {
+      "kind": "numerical",
+      "answer": 2
+    },
+    "CHE-015": {
+      "kind": "numerical",
+      "answer": 400
+    },
+    "MAT-001": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "D"
+      ]
+    },
+    "MAT-002": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "MAT-003": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "MAT-004": {
+      "kind": "multiple",
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "MAT-005": {
+      "kind": "matrix",
+      "answer": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ]
+    },
+    "MAT-006": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "MAT-007": {
+      "kind": "single",
+      "answer": "B"
+    },
+    "MAT-008": {
+      "kind": "single",
+      "answer": "C"
+    },
+    "MAT-009": {
+      "kind": "single",
+      "answer": "A"
+    },
+    "MAT-010": {
+      "kind": "single",
+      "answer": "A"
+    },
+    "MAT-011": {
+      "kind": "numerical",
+      "answer": 30
+    },
+    "MAT-012": {
+      "kind": "numerical",
+      "answer": 24
+    },
+    "MAT-013": {
+      "kind": "numerical",
+      "answer": -1
+    },
+    "MAT-014": {
+      "kind": "numerical",
+      "answer": 6
+    },
+    "MAT-015": {
+      "kind": "numerical",
+      "answer": 3
+    }
+  },
+  "solutions": {
+    "PHY-001": "The slope of an x-t graph is velocity, not acceleration.",
+    "PHY-002": "Limiting friction is the maximum static friction, proportional to N, and opposes impending relative motion.",
+    "PHY-003": "Velocity direction changes; centripetal force is perpendicular to instantaneous velocity and does no work.",
+    "PHY-004": "The COM can lie outside the material, e.g. a ring.",
+    "PHY-005": "These are the definitions of the four thermodynamic processes.",
+    "PHY-006": "Work by a conservative force depends only on initial and final positions.",
+    "PHY-007": "For a perfectly elastic collision, relative speed of separation equals relative speed of approach.",
+    "PHY-008": "L=r×p.",
+    "PHY-009": "Q=mcΔT.",
+    "PHY-010": "Average translational kinetic energy per molecule is 3kT/2.",
+    "PHY-011": "s=½at²=0.5×3×16=24 m.",
+    "PHY-012": "F=mv²/r=36/3=12 N.",
+    "PHY-013": "xCOM=(2×0+6×4)/8=3 m.",
+    "PHY-014": "ΔL=1×10⁻⁵×2×100=0.002 m=2 mm.",
+    "PHY-015": "ΔU=Q−W=250−90=160 J.",
+    "CHE-001": "n is a positive integer.",
+    "CHE-002": "The number of occupied shells increases down a group.",
+    "CHE-003": "Tetrahedral bond angle is approximately 109.5°.",
+    "CHE-004": "Carbocations are electron-deficient.",
+    "CHE-005": "Alcohol: ol; aldehyde: al; carboxylic acid: oic acid; ketone: one.",
+    "CHE-006": "The limiting reagent is consumed completely first and limits product amount.",
+    "CHE-007": "Intermolecular forces and molecular volume matter most at high pressure and low temperature.",
+    "CHE-008": "Spontaneity at constant temperature and pressure requires ΔG<0.",
+    "CHE-009": "Phenoxide ion is resonance stabilised, making phenol more acidic than ethanol and hydrocarbons.",
+    "CHE-010": "CO and N2 each have 14 electrons.",
+    "CHE-011": "Mole ratio 40/12 : 6.67 : 53.33/16 ≈ 3.33:6.67:3.33 = 1:2:1; empirical formula CH2O has mass 30.",
+    "CHE-012": "2n²=2×16=32.",
+    "CHE-013": "Oxygen has two bond pairs and two lone pairs.",
+    "CHE-014": "P1V1=P2V2; V2=5/2.5=2 L.",
+    "CHE-015": "T=ΔH/ΔS=(−40000)/(−100)=400 K.",
+    "MAT-001": "The complete solution is x=nπ; this is equivalent to x=−nπ as n ranges over integers.",
+    "MAT-002": "A GP has constant ratio, not generally constant difference.",
+    "MAT-003": "The constant term is 1.",
+    "MAT-004": "A+Aᵀ is symmetric, not skew-symmetric.",
+    "MAT-005": "5P1=5; 5C1=5; 5P2=20; 5C2=10. The duplicated value 10 is represented in the last two right entries.",
+    "MAT-006": "Discriminant 49−4k=0 gives k=49/4.",
+    "MAT-007": "Distance from x-axis is absolute y-coordinate, 4.",
+    "MAT-008": "g(2)=3 and f(3)=9.",
+    "MAT-009": "Centroid is coordinate-wise average: (2,1).",
+    "MAT-010": "(√a−√b)²≥0 gives a+b≥2√ab.",
+    "MAT-011": "5!/(2!×2!)=30.",
+    "MAT-012": "Coefficient is 4C2×2²=6×4=24.",
+    "MAT-013": "2×7−3×5=−1.",
+    "MAT-014": "Set y=0; x=6.",
+    "MAT-015": "A 3-4-5 triangle gives sinθ=3/5, so 5sinθ=3."
+  }
+}
